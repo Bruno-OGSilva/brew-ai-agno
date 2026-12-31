@@ -18,11 +18,7 @@ Brewer Financial Chat: a public, English-only Streamlit portfolio app that answe
 
 ## Current state
 
-As of 2026-12-30, M1 is in progress on branch `m1-setup`. Update this section as milestones land.
-
-- Done: project layout, `src/config.py`, `scripts/rename_files.py`, and `app.py` as a temporary hosting check (the real screen replaces it in M5).
-- The reports in `files/` have their new names.
-- Waiting on Bruno: the Streamlit Community Cloud deployment.
+As of 2026-12-30, M1 is done and M2 (search) is built on branch `m2-search`, awaiting Bruno's go-ahead for M3. `app.py` is still the temporary hosting check that M5 replaces. Update this section as milestones land.
 
 `data/documents.csv` maps each report's `original_file` to its new `file` name; `tests/test_questions.csv` uses the new names. Both CSVs start with a UTF-8 BOM, so read them with `utf-8-sig`.
 
@@ -33,16 +29,18 @@ Python 3.13, managed with uv.
 ```bash
 uv sync                                   # install dependencies, including dev
 uv run ruff check                         # lint
-uv run pytest                             # all tests
+uv run pytest                             # offline tests
+uv run pytest -m live                     # search checks: needs the index, calls OpenAI (under a cent)
 uv run pytest tests/test_x.py::test_name  # a single test
 ```
 
 ```bash
 uv run streamlit run app.py                # the app
+uv run python -m src.ingest               # build or update the index; only pays for changed pages
 uv run python scripts/rename_files.py     # rename dry run; add --apply to rename
 ```
 
-Planned entry points, once built: `src/ingest.py` (builds the index, run by hand), `tests/run_questions.py` (runs the 20 evaluation questions and calls the paid OpenAI API).
+Planned for M4: `tests/run_questions.py` (runs the 20 evaluation questions and calls the paid OpenAI API).
 
 ## Architecture
 
@@ -59,6 +57,8 @@ Decisions that span several files:
 
 - **Checked figures only.** Claude drafts `metrics.csv` rows with `checked = no`. Only Bruno changes them to `yes`, after comparing with the page. `get_metrics` returns only `yes` rows.
 - **Search priorities** come from `documents.csv`. Priorities 1 and 2 are searched first; 3 (the Heineken and Carlsberg annual reports, about 69% of all words) is added only if fewer than 3 useful passages come back; 0 (the Carlsberg workbook) never goes into search. Multi-brewer questions search each brewer separately.
+- **Hybrid search is our own, not Agno's.** Agno's `SearchType.hybrid` (3.3.6) only keyword-matches pages containing the query's first word, and found none of the "why" pages. `src/search.py` queries Chroma directly, merges vector and BM25 rankings, and lifts priority 1 documents.
+- **Always pass `report_period` when the question implies one.** Search strips the brewer and period words that its filters cover. Without the period filter, only 2 of the 4 "why" questions found their page in the top 6.
 - **One chunk per PDF page**, extracted with PyMuPDF because Agno's default pypdf reader breaks hyphenated words. `page` is the 1-based PDF page, not the printed number. Strip the browser clutter from the Molson Coors releases before applying the 25-word minimum. Ingesting twice must not create duplicates.
 - **Ingest never runs at app start.** Streamlit reruns `app.py` on every message, so cache the agent and database connections with `st.cache_resource`.
 - **Settings:** `config.py` reads Streamlit secrets first, then `.env`.
