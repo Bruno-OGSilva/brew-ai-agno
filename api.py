@@ -35,6 +35,16 @@ ENDPOINTS = {
 DOCS = {("GET", path) for path in ("/docs", "/redoc", "/openapi.json")}
 PUBLIC = DOCS | {("GET", "/health")}
 RUN = ("POST", "/agents/{agent_id}/runs")
+# The docs page pre-fills every field, and AgentOS's upload fields then make "Try it out" fail.
+RUN_FORM = {
+    "type": "object",
+    "required": ["message"],
+    "properties": {
+        "message": {"type": "string", "example": "What was Heineken's total volume in Q3 2026?"},
+        "stream": {"type": "boolean", "default": True},
+        "session_id": {"type": "string", "example": "my-test"},
+    },
+}
 
 DESCRIPTION = """
 The agent behind **Brewer Financial Chat**. It answers questions about AB InBev, Heineken,
@@ -110,6 +120,11 @@ def trim_docs(spec: dict) -> dict:
         kept = {m: detail for m, detail in methods.items() if (m.upper(), path) in ENDPOINTS}
         if kept:
             paths[path] = kept
+    form = paths[RUN[1]]["post"]["requestBody"]["content"]["multipart/form-data"]
+    form["schema"] = RUN_FORM
+    for path in ("/agents/{agent_id}", RUN[1]):
+        for detail in paths[path].values():
+            detail["parameters"][0]["example"] = "brewer-financial-chat"
     spec["paths"] = paths
     schemas = spec.get("components", {}).get("schemas", {})
     used, to_read = set(), [json.dumps(paths)]

@@ -30,6 +30,9 @@ def test_docs_are_public_and_list_only_what_is_reachable(client):
     listed = {(m.upper(), path) for path, methods in spec["paths"].items() for m in methods}
     assert listed == api.ENDPOINTS
     assert KEY not in str(spec)
+    run = spec["paths"]["/agents/{agent_id}/runs"]["post"]
+    form = run["requestBody"]["content"]["multipart/form-data"]["schema"]
+    assert set(form["properties"]) == {"message", "stream", "session_id"}
 
 
 def test_everything_else_needs_the_key(client):
