@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>From PDF to chat answer</title>
+<meta name="claude:search" content="An explainer of how Brewer Financial Chat turns report PDFs into chat answers. A large flow diagram shows the whole pipeline, then each step gives its goal, how it works in plain words and the technical details: text extraction, chunking, embedding, storage, hybrid search, the agent and its checks, with one recorded question traced end to end. Teal, cream and amber. Also known as a RAG pipeline diagram or architecture flow.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F4EE,#0b1f23);--card:light-dark(#fff,#12292e);--ink:light-dark(#1C2B2E,#e9eeec);--soft:light-dark(#52625f,#a9bab8);--line:light-dark(#d8d2c5,#2c474d);--teal:light-dark(#0E3B43,#cfe6e4);--amber:#F2A93B;--deep:light-dark(#0E3B43,#06161a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+section>*,header>*{max-width:1120px;margin-inline:auto}
+h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--teal);line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);margin-block:0 14px;letter-spacing:-.02em}
+h2{font-size:clamp(25px,3.4vw,34px);margin-block:0 12px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0}
+p{margin:0 0 10px;max-width:68ch}
+section>p,header>p{max-width:1120px}section>p>span,header>p>span{display:block;max-width:68ch}
+code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+figure{margin-block:24px 0}figcaption{color:var(--soft);font-size:14px;margin-top:10px}
+figure img{display:block;width:100%;min-width:680px;height:auto;border-radius:12px}
+.white{background:var(--card)}
+.deep{background:var(--deep);--teal:#fff;--ink:#eef4f3;--soft:#b3c9c8;--line:#2f5a62;--card:#164a53;color:var(--ink)}
+ol{list-style:none;padding:0;margin-block:28px 0;counter-reset:s}
+ol>li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,2.3fr);gap:4px 18px;padding:22px 0;border-top:1px solid var(--line)}
+ol>li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--amber);color:#0E3B43;font:700 15px/32px 'Plus Jakarta Sans',sans-serif;text-align:center}
+li small{display:block;color:var(--soft);font-size:13px;margin-top:6px;font-weight:400}
+li p:last-child{margin-bottom:0}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:16px;background:var(--teal);border-radius:3px}.bar .a{background:var(--amber)}.bar b{font-variant-numeric:tabular-nums}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;margin:12px 0 0;overflow-x:auto;font:13px/1.6 ui-monospace,Consolas,monospace}
+.deep pre{background:#092a30}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft);font-weight:500}
+li p>b:first-child{display:block;font-size:14px;color:var(--teal)}li .goal{font-size:18px;line-height:1.45}li .tech{color:var(--soft);font-size:15px;margin-top:14px}li ul{padding-left:20px;margin:0 0 12px;max-width:68ch}li ul li{margin-bottom:6px}.trace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.trace>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.trace h3{margin-bottom:8px}.trace p:last-child{margin:0}
+.nums{display:flex;flex-wrap:wrap;gap:18px 48px;margin-top:28px}.nums b{display:block;font:700 30px/1.1 'Plus Jakarta Sans',sans-serif;color:var(--teal)}.nums span{font-size:14px;color:var(--soft)}
+@media(max-width:760px){ol>li{grid-template-columns:36px minmax(0,1fr)}ol>li>div:last-child{grid-column:2}.trace{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4em}}
+@media(max-width:480px){ol>li>div:last-child{grid-column:1/-1;margin-top:8px}}
+</style></head><body>
+<header>
+<h1>From PDF to chat answer</h1>
+<p><span>Brewer Financial Chat splits every report into two paths. Numbers go into a checked table. The words around them become a searchable index. When someone asks a question, an AI agent looks things up in both and writes an answer with its sources. This approach is called RAG, or retrieval-augmented generation.</span></p>
+<figure><div class="scroll">
+<img src="flow.png" width="2400" height="1239" alt="Flow in two parts. Prepare the reports: 24 PDFs are extracted, split into one chunk per page, embedded and stored in Chroma, while key figures are checked and stored in a table of 102 rows. Answer a question: the question passes the API checks and reaches the AI agent, which looks up figures and searches pages, then returns an answer with sources."></div>
+<figcaption>The top half is run by hand, before anyone asks anything. The bottom half runs for each typed question.</figcaption></figure>
+</header>
+
+<section class="white">
+<h2>Preparing the reports</h2>
+<p><span>This happens before anyone opens the app. Building the index takes one command, <code>uv run python -m src.ingest</code>. Running it again pays only for pages whose text changed.</span></p>
+<ol>
+<li><h3>Label each report<small>data/documents.csv</small></h3><div><p class="goal"><b>Goal</b>Tell the system what each file is, so it can later search only the right brewer and period.</p><p><b>How it works</b>Think of the card a library keeps for each book. Every report gets a brewer, a period, a document type, a title and a search priority. Without this, a question about Heineken could bring back a page from Carlsberg.</p><p class="tech"><b>Technical details</b>Priority 1 is the main results documents. Priority 2 is presentations, transcripts and supplements. Priority 3 is the two long annual reports, used only when needed. Carlsberg's Excel workbook has priority 0, so it never enters search.</p></div></li>
+<li><h3>Extract the text<small>PyMuPDF, src/ingest.py</small></h3><div><p class="goal"><b>Goal</b>Get plain text out of the PDFs, because the later steps work on text and not on page layouts.</p><p><b>How it works</b>A PDF mostly stores where each character sits on the page. PyMuPDF is a Python library that reads those characters and gives back the text of each page.</p><p class="tech"><b>Technical details</b>Pages are read with <code>page.get_text()</code>. PyMuPDF keeps words such as "no-alcohol" whole, where Agno's default reader (pypdf) broke them. It doesn't read text inside images, so a figure that appears only in a picture is added to the figures table by hand.</p></div></li>
+<li><h3>Clean the text<small>src/ingest.py</small></h3><div><p class="goal"><b>Goal</b>Remove anything that isn't part of the report, so it can't confuse the search.</p><p><b>How it works</b>Extracted text has broken lines, stray icon characters and sometimes website menus. If the same menu sits on many pages, those pages start to look alike to a search engine.</p><p class="tech"><b>Technical details</b>Regular expressions rejoin words split across lines ("long-" + "term") and collapse extra spaces. The Molson Coors releases were saved from a browser, so their site menus and footers are cut as well.</p></div></li>
+<li><h3>Split it into chunks<small>one page = one chunk</small></h3><div><p class="goal"><b>Goal</b>Break the reports into pieces small enough to search precisely and to give to the AI model.</p><p><b>How it works</b>A chunk is the unit that search finds and returns. If chunks are too big, the useful sentence is buried. If they are too small, it loses its context. Here each PDF page is one chunk, which also means every answer can name its page.</p><div class="bar"><span>PDF pages read</span><i style="width:100%"></i><b>905</b></div><div class="bar"><span>Chunks kept</span><i class="a" style="width:95.6%"></i><b>865</b></div><p class="tech"><b>Technical details</b>There is no overlap between chunks. Pages under 25 words, such as covers and dividers, are dropped. A page over 16,000 characters would be split, because the embedding model accepts at most 8,191 tokens (a token is a word or part of one). No page needed it.</p></div></li>
+<li><h3>Turn each chunk into an embedding<small>OpenAI text-embedding-3-small</small></h3><div><p class="goal"><b>Goal</b>Let the computer compare texts by meaning, not only by matching words.</p><p><b>How it works</b>An embedding is a list of numbers that works like coordinates on a map of meaning. Texts about similar things land close together. So "sales declined" can find "lower shipments", even though they share no words.</p><p class="tech"><b>Technical details</b>The model turns each chunk into a vector (the list) of 1,536 numbers. Chunks are sent to OpenAI 50 at a time. The question must later use the same model, because vectors from two different models can't be compared.</p></div></li>
+<li><h3>Store it in a vector database<small>Chroma</small></h3><div><p class="goal"><b>Goal</b>Keep all the embeddings in one place where the closest ones to a question can be found quickly.</p><p><b>How it works</b>A normal database is good at exact matches, such as "brewer = Heineken". A vector database can also answer "which texts are closest in meaning to this one?". Chroma is the vector database used here. For each page it keeps the text, the embedding and the labels from the first step.</p><pre>id        …/molson_coors_q3_2026_press-release.pdf#p3.1
+text      Net sales decreased 1.6%, driven by lower financial volume…
+embedding 1,536 numbers
+labels    brewer_id: molson_coors   report_period: q3_2026
+          priority: 1               page: 3
+          title: Molson Coors Q3 2026 press release</pre><p class="tech"><b>Technical details</b>Chroma runs inside the Python app and saves to a folder on disk, so there is no separate database server. It compares vectors by cosine distance, which measures the angle between them. Each page has a fixed ID, so running the build again updates pages without duplicating them and pays only for changed text.</p></div></li>
+<li><h3>Build the figures table separately<small>data/metrics.csv</small></h3><div><p class="goal"><b>Goal</b>Make sure the main numbers are right, because one wrong figure makes the whole app untrustworthy.</p><p><b>How it works</b>Extracted text loses the layout of tables, so it's easy to take a number from the wrong column. Search by meaning doesn't help either: to an embedding, 4.9% and 9.1% look almost the same. So the main figures skip chunking and embedding, and go into a plain table.</p><p class="tech"><b>Technical details</b>There are 102 rows, each with its period, unit, growth basis, file and page. Claude drafted them. Of the first 100, Bruno checked 10 and Claude compared the other 90 with their source lines. Only rows marked <code>checked = yes</code> can be used.</p></div></li>
+</ol></section>
+
+<section class="deep">
+<h2>Answering a question</h2>
+<p><span>The four starter questions and five brewer buttons show saved answers, with no AI call. A typed question takes the full route, unless it matches one of those nine.</span></p>
+<ol>
+<li><h3>The screen takes the question<small>Streamlit, app.py</small></h3><div><p class="goal"><b>Goal</b>Give visitors a simple chat, and stop unlimited use of paid AI.</p><p><b>How it works</b>Streamlit is a Python library for building web pages without writing a separate front end. It draws the chat, asks for the access code and sends the question on.</p><p class="tech"><b>Technical details</b>A question can have up to 500 characters, and each visit gets 15. The screen calls the API over HTTP with a private key. It never holds the OpenAI key.</p></div></li>
+<li><h3>The API checks the request<small>AgentOS and FastAPI, api.py</small></h3><div><p class="goal"><b>Goal</b>Protect the OpenAI budget before any money is spent.</p><p><b>How it works</b>An API is a door that other programs use to reach a service. This one stands between the screen and the agent. A gate at the door refuses anything that shouldn't pass.</p><p class="tech"><b>Technical details</b>AgentOS, built on FastAPI, turns the agent into a web service. The gate checks the key, the request size, that the index is in place, and the limit of 100 questions a day across all visitors. It also hides all but four of AgentOS's roughly 100 endpoints.</p></div></li>
+<li><h3>The agent plans the lookup<small>Agno and gpt-6.1-terra, src/agent.py</small></h3><div><p class="goal"><b>Goal</b>Work out what the question needs: a number, a reason or both.</p><p><b>How it works</b>A language model on its own answers from memory, which is risky for financial figures. An agent is a language model that can also use tools. This one has two, and it chooses which to call and with what brewer, topic and period.</p><p class="tech"><b>Technical details</b>Agno is the framework that connects the model, its instructions and its tools. The model asks for a tool, Agno runs the Python function, and the result goes back to the model. It can make up to six calls per question, and it sees the last three exchanges for follow-ups.</p></div></li>
+<li><h3>Look up the numbers<small>get_metrics: DuckDB, src/metrics.py</small></h3><div><p class="goal"><b>Goal</b>Return the exact checked figure, never a similar one.</p><p><b>How it works</b>DuckDB is a small database that runs inside the app and answers SQL queries. It filters the figures table by brewer, measure and period, much like filtering a spreadsheet.</p><p class="tech"><b>Technical details</b>The CSV is loaded into memory when the API starts. Values stay as text, so a figure reaches the model exactly as it was stored. Warnings travel with the rows, such as not ranking Asahi's nine months against a quarter, or not converting currencies.</p></div></li>
+<li><h3>Search the pages<small>search_reports: Chroma and our own ranking, src/search.py</small></h3><div><p class="goal"><b>Goal</b>Find the pages that explain the numbers: reasons, outlook and commentary.</p><p><b>How it works</b>This is the "retrieval" in RAG. It means finding the right text first and then letting the model write from it. It takes five moves.</p><ul><li><strong>Embed the query.</strong> The agent's short search query becomes 1,536 numbers too, using the same model as the pages.</li><li><strong>Filter.</strong> Chroma keeps only pages with the right brewer and period labels. Several brewers are searched one by one.</li><li><strong>Rank by meaning.</strong> Pages are ordered by cosine similarity, or how close their embedding is to the query's.</li><li><strong>Rank by words.</strong> BM25, a classic keyword formula, orders the same pages by shared words. Rare words count more. It catches exact names that embeddings can blur.</li><li><strong>Merge.</strong> Using both is called hybrid search. Each page scores 1 ÷ (60 + rank) in each list, and the two are added (reciprocal rank fusion). Priority 1 documents get 15% more. The best eight pages go to the agent.</li></ul><p>In this made-up example, the 15% lift puts the press release first:</p><table><thead><tr><th>Page</th><th>Meaning</th><th>Words</th><th>Sum</th><th>Final</th></tr></thead><tbody>
+<tr><td>Press release (1)</td><td>1st</td><td>5th</td><td>0.0318</td><td><strong>0.0365</strong></td></tr><tr><td>Transcript (2)</td><td>2nd</td><td>2nd</td><td>0.0323</td><td>0.0323</td></tr></tbody></table><p class="tech"><b>Technical details</b>The first pass leaves out the annual reports, which are 475 of the 865 pages. If fewer than three results reach a similarity of 0.35, the search runs again with them included. The ranking is custom because Agno's built-in hybrid search only matched keywords on pages containing the query's first word, such as "Why".</p></div></li>
+<li><h3>Write the answer<small>gpt-6.1-terra, low effort</small></h3><div><p class="goal"><b>Goal</b>Turn the figures and pages into a short answer that can be checked.</p><p><b>How it works</b>The model now has the evidence in front of it, so it writes from that and not from memory. This is the "generation" in RAG.</p><p class="tech"><b>Technical details</b>Its instructions say to use only what the tools returned, never calculate a figure, name each period and growth basis, and end with the document titles and pages used. "Low effort" means it spends little time reasoning, which keeps answers fast and cheap. Instructions lower the risk of errors but don't remove it.</p></div></li>
+<li><h3>Show it in the chat<small>Streamlit</small></h3><div><p class="goal"><b>Goal</b>Let the visitor start reading early and see where the answer came from.</p><p><b>How it works</b>Text appears as the model writes it, instead of after a long wait. Until then, a status line says what is happening, such as "Looking up Heineken's figures…".</p><p class="tech"><b>Technical details</b>The API sends small updates over one open connection (server-sent events), and the screen adds each piece of text as it arrives. The sources go in a smaller line under the answer.</p></div></li>
+</ol></section>
+
+<section>
+<h2>One question, start to finish</h2>
+<p><span>This is a recorded test run with the live model. In the app itself, this question is a free starter, so it shows a saved answer.</span></p>
+<div class="trace">
+<div><h3>Question</h3><p>Why did Molson Coors' net sales fall in Q3 2026?</p></div>
+<div><h3>Tool call for the numbers</h3><code>get_metrics(brewers: molson_coors, measure: revenue, period: q3_2026)</code></div>
+<div><h3>Tool call for the reasons</h3><code>search_reports(query: "reasons net sales declined third quarter", brewers: molson_coors, report_period: q3_2026)</code></div>
+<div><h3>Answer, shortened</h3><p>Net sales fell because of lower shipments in both regions and unfavorable currency movements, partly offset by pricing and sales mix. They were USD 2,926.5 million, down 1.6% reported and 1.2% at constant currency.</p><p style="color:var(--soft);font-size:14px">Sources: Molson Coors Q3 2026 press release, pp. 2–4, 6</p></div>
+</div>
+<div class="nums"><div><b>2.8 s</b><span>to the first words</span></div><div><b>4.7 s</b><span>to the full answer</span></div><div><b>10,208</b><span>tokens read</span></div><div><b>254</b><span>tokens written</span></div><div><b>$0.0115</b><span>cost</span></div></div>
+</section>
+</body></html>

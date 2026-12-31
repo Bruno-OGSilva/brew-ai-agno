@@ -23,17 +23,7 @@ One wrong figure makes a tool like this useless, and brewers' reports are full o
 
 ## How it works
 
-```
-screen (Streamlit)          access code, visit limit, saved answers
-   │  HTTPS, with a private key
-   ▼
-API (AgentOS, FastAPI)      private key, daily limit, docs at /docs
-   │
-   ▼
-agent (Agno + OpenAI)
-   ├── get_metrics     → DuckDB → a checked table      numbers and comparisons
-   └── search_reports  → Chroma → 865 report pages     reasons, outlook, commentary
-```
+![Flow from the report PDFs to the answer. The reports are split into one chunk per page, embedded and stored in Chroma, and key figures go into a checked table. A question passes the API checks and reaches the agent, which uses both to write an answer with sources.](docs/flow.png)
 
 The agent is a language model with two tools. For each question, it decides which to use, reads what comes back and writes a short answer that ends with its sources.
 
@@ -179,6 +169,7 @@ uv run python -m tests.run_questions   # the 20 test questions, about $0.13
 | `src/ingest.py` | Builds the search index from the PDFs |
 | `data/` | The list of reports, the figures and the saved answers |
 | `tests/` | Offline tests, test questions and their results |
+| `docs/how-it-works.html` | Each step explained: its goal, how it works and the technical details. Download it and open it in a browser |
 | `PRD.md` | The plan: scope, data rules and decisions |
 
 ## Deployment
