@@ -25,3 +25,6 @@ Thumbs.db
 # Held back from the public repo: course examples
 design/*.zip
 reference/
+
+# Personal drafts
+linkedin_post.txt

@@ -58,6 +58,11 @@ A script checks that every figure in an answer came from the reports. The pass m
 - **Cheaper isn't always enough.** I tested `gpt-6-luna` against `gpt-6.1-terra` on the same questions. Luna was faster and cost about a tenth as much, but in both final runs it left out one of Carlsberg's three operating profits. I chose Terra.
 - **Check who can call your API.** AgentOS adds about 100 endpoints. This app exposes four, and only `/health` and the docs work without a key.
 
+## Limits and next step
+
+- **Answers only go as deep as the reports.** If a report doesn't break a number down, neither can the agent.
+- **It has no long-term memory.** It follows the conversation during a visit, but there are no user accounts and no persistent database, so every visit starts from scratch. Adding one, such as Postgres, would be the next step.
+
 ## Run it yourself
 
 You need Python 3.13, [uv](https://docs.astral.sh/uv/) and an OpenAI key.
