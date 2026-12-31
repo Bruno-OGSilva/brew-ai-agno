@@ -22,7 +22,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Held back from the public repo for now: brewer logos and course examples
-assets/logos/
+# Held back from the public repo: course examples
 design/*.zip
 reference/
