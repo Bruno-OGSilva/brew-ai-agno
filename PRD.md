@@ -74,7 +74,7 @@ answer + table if comparing + sources
 | Agent | Agno 3.3 or later, `OpenAIResponses` |
 | Chat model | `gpt-6.1-terra`, set by `CHAT_MODEL` |
 | Embeddings | `text-embedding-3-small`, set by `EMBED_MODEL` |
-| Vector store | Chroma, persistent, `SearchType.hybrid` |
+| Vector store | Chroma, persistent. Our own vector and keyword ranking in `search.py`, because Agno's `SearchType.hybrid` only keyword-matches the question's first word |
 | Metrics | DuckDB, loaded from a CSV |
 | PDF text | PyMuPDF, not Agno's default reader |
 | Screen | Streamlit |
