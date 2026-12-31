@@ -90,4 +90,4 @@ The app runs on [Render](https://render.com) as two services built from this rep
 
 A personal project by [Bruno Silva](https://www.linkedin.com/in/brunoogsilva/), built with Claude Code. It uses public documents only, isn't affiliated with the brewers, and isn't investment advice. Logos and trademarks belong to their owners and are used only to identify each company.
 
-The code is under the [AGPL-3.0 licence](LICENSE). The licence doesn't cover the logos or the brewers' reports.
+Code licensed under [AGPL-3.0](LICENSE), logos excluded.
