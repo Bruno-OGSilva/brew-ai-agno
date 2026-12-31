@@ -4,6 +4,8 @@ Ask questions about five big brewers and get answers with the source report and 
 
 It covers AB InBev, Heineken, Carlsberg, Asahi and Molson Coors, using only their full-year 2025 and third-quarter 2026 reports.
 
+**[Open the app](https://brewer-chat.onrender.com)** · **[API docs](https://brewer-chat-api.onrender.com/docs)**
+
 ![The app answering which brewer grew revenue fastest](docs/screenshot.png)
 
 The starter questions and brewer buttons are free for everyone. Typing your own question uses paid AI, so it needs an access code: [ask me on LinkedIn](https://www.linkedin.com/in/brunoogsilva/).
@@ -47,7 +49,7 @@ Measured on 30 December 2026 with `gpt-6.1-terra`, on 20 questions: figures, com
 | Average cost per question | under $0.03 | $0.007 |
 | Time to first words | under 8 s | about 2 s, slowest 4.8 s |
 
-A script checks that every figure in an answer came from the reports. The pass marks come from reading each answer against the expected one, and that reading was done by Claude, the AI assistant used to build this. Ten more questions, not used while tuning, passed too. All answers are in [`tests/results`](tests/results). Times were measured on a laptop, not on the hosted app.
+A script checks that every figure in an answer came from the reports. The pass marks come from reading each answer against the expected one, and that reading was done by Claude, the AI assistant used to build this. Ten more questions, not used while tuning, passed too. All answers are in [`tests/results`](tests/results). Times were measured on a laptop. On the live app, five questions took 1.4 to 6.1 s to show their first words.
 
 ## What I learned
 

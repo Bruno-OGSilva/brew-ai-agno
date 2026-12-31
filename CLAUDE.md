@@ -18,7 +18,7 @@ Brewer Financial Chat: a public, English-only Streamlit portfolio app that answe
 
 ## Current state
 
-As of 2026-12-30, M1 to M4 are done, with `gpt-6.1-terra` at low effort as the chosen model. M5 (the screen) is built and Bruno has approved the nine saved answers. At his request, the agent now runs behind its own API (branch `m5-api`). M6 is in progress: the README, licence and `render.yaml` are done; deploying to Render, testing the live app and adding its links to the README are not. Update this section as milestones land.
+As of 2026-12-31, M1 to M4 are done, with `gpt-6.1-terra` at low effort as the chosen model. M5 (the screen) is built and Bruno has approved the nine saved answers. At his request, the agent now runs behind its own API (branch `m5-api`). M6 is done: the app is live at https://brewer-chat.onrender.com and the API at https://brewer-chat-api.onrender.com (docs at `/docs`). Pushing to `main` may redeploy both. Update this section as milestones land.
 
 `data/documents.csv` maps each report's `original_file` to its new `file` name; `tests/test_questions.csv` uses the new names. Both CSVs start with a UTF-8 BOM, so read them with `utf-8-sig`.
 
