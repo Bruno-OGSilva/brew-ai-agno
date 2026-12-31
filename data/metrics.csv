@@ -1,101 +1,101 @@
 brewer_id,period,measure,company_term,value,unit,basis,growth_pct,growth_basis,file,page,checked
-abi,q3_2026,revenue,Revenue,16512,USD m,Reported,4.9,organic,files/abi/abi_q3_2026_press-release.pdf,1,no
-abi,q3_2026,revenue,Revenue,16512,USD m,Reported,9.1,reported,files/abi/abi_q3_2026_press-release.pdf,1,no
-abi,q3_2026,total_volume,Volumes,142.313,m hl,Beer and non-beer,0.4,organic,files/abi/abi_q3_2026_press-release.pdf,5,no
-abi,q3_2026,beer_volume,Beer volumes,124.370,m hl,Beer only,-0.1,organic,files/abi/abi_q3_2026_press-release.pdf,5,no
-abi,q3_2026,volume_by_region,"Volumes, China",,,Beer and non-beer,-16.8,organic,files/abi/abi_q3_2026_press-release.pdf,8,no
-abi,q3_2026,operating_profit,Normalized EBIT,4538,USD m,Normalized,6.0,organic,files/abi/abi_q3_2026_press-release.pdf,5,no
-abi,q3_2026,ebitda,Normalized EBITDA,5957,USD m,Normalized,3.9,organic,files/abi/abi_q3_2026_press-release.pdf,5,no
-abi,q3_2026,eps,Underlying EPS,1.21,USD,Underlying,22.4,reported,files/abi/abi_q3_2026_press-release.pdf,1,no
-abi,q3_2026,eps,Underlying EPS,1.21,USD,Underlying,13.9,constant currency,files/abi/abi_q3_2026_press-release.pdf,1,no
-abi,q3_2026,eps,Basic EPS,0.81,USD,Reported,,,files/abi/abi_q3_2026_press-release.pdf,5,no
-abi,q3_2026,no_alcohol_growth,No-alcohol beer revenue,,,"Revenue, not volume",35,organic,files/abi/abi_q3_2026_press-release.pdf,3,no
-abi,q3_2026,outlook_2026,EBITDA growth,,,EBITDA,4 to 8,,files/abi/abi_q3_2026_press-release.pdf,4,no
-abi,fy_2025,revenue,Revenue,59320,USD m,Reported,2.0,organic,files/abi/abi_fy_2025_press-release.pdf,1,no
-abi,fy_2025,revenue,Revenue,59320,USD m,Reported,-0.8,reported,files/abi/abi_fy_2025_press-release.pdf,1,no
-abi,fy_2025,total_volume,Volumes,561.100,m hl,Beer and non-beer,-2.3,organic,files/abi/abi_fy_2025_press-release.pdf,6,no
-abi,fy_2025,beer_volume,Beer volumes,484.187,m hl,Beer only,-2.6,organic,files/abi/abi_fy_2025_press-release.pdf,6,no
-abi,fy_2025,operating_profit,Normalized EBIT,15854,USD m,Normalized,7.0,organic,files/abi/abi_fy_2025_press-release.pdf,6,no
-abi,fy_2025,ebitda,Normalized EBITDA,21223,USD m,Normalized,4.9,organic,files/abi/abi_fy_2025_press-release.pdf,6,no
-abi,fy_2025,eps,Underlying EPS,3.73,USD,Underlying,6.0,reported,files/abi/abi_fy_2025_press-release.pdf,1,no
-abi,fy_2025,eps,Underlying EPS,3.73,USD,Underlying,9.4,constant currency,files/abi/abi_fy_2025_press-release.pdf,1,no
-abi,fy_2025,eps,Basic EPS,3.45,USD,Reported,,,files/abi/abi_fy_2025_press-release.pdf,6,no
-abi,fy_2025,no_alcohol_growth,No-alcohol beer revenue,,,"Revenue, not volume",34,organic,files/abi/abi_fy_2025_press-release.pdf,2,no
-heineken,q3_2026,revenue,Net revenue (beia),8090,EUR m,beia,4.6,organic,files/heineken/heineken_q3_2026_trading-update.pdf,1,no
-heineken,q3_2026,revenue,Revenue,9558,EUR m,IFRS,9.7,reported,files/heineken/heineken_q3_2026_trading-update.pdf,1,no
-heineken,q3_2026,total_volume,Total volume,76.0,m hl,"All beverages, including licensed",4.8,organic,files/heineken/heineken_q3_2026_trading-update.pdf,1,no
-heineken,q3_2026,no_alcohol_growth,Low & no-alcohol volume,,,"Volume, includes low-alcohol",double-digit,organic,files/heineken/heineken_q3_2026_trading-update.pdf,3,no
-heineken,q3_2026,outlook_2026,Operating profit growth,,,beia,2 to 6,organic,files/heineken/heineken_q3_2026_trading-update.pdf,1,no
-heineken,fy_2025,revenue,Net revenue (beia),28890,EUR m,beia,1.6,organic,files/heineken/heineken_fy_2025_results.pdf,1,no
-heineken,fy_2025,revenue,Net revenue,28753,EUR m,IFRS,-3.6,reported,files/heineken/heineken_fy_2025_results.pdf,1,no
-heineken,fy_2025,revenue,Revenue (beia),34395,EUR m,beia,0.2,organic,files/heineken/heineken_fy_2025_results.pdf,1,no
-heineken,fy_2025,revenue,Revenue,34257,EUR m,IFRS,-4.7,reported,files/heineken/heineken_fy_2025_results.pdf,1,no
-heineken,fy_2025,total_volume,Total volume,281.6,m hl,"All beverages, including licensed",-1.2,organic,files/heineken/heineken_fy_2025_results.pdf,3,no
-heineken,fy_2025,operating_profit,Operating profit (beia),4385,EUR m,beia,4.4,organic,files/heineken/heineken_fy_2025_results.pdf,1,no
-heineken,fy_2025,operating_profit,Operating profit,3406,EUR m,IFRS,-3.2,reported,files/heineken/heineken_fy_2025_results.pdf,1,no
-heineken,fy_2025,eps,Diluted EPS (beia),4.78,EUR,beia,3.6,constant currency,files/heineken/heineken_fy_2025_results.pdf,1,no
-heineken,fy_2025,eps,Diluted EPS,3.38,EUR,IFRS,94.3,reported,files/heineken/heineken_fy_2025_results.pdf,1,no
-heineken,fy_2025,no_alcohol_growth,Low & no-alcohol volume,,,"Volume, includes low-alcohol",low-single-digit,,files/heineken/heineken_fy_2025_results.pdf,5,no
-carlsberg,q3_2026,revenue,Revenue (CPM),25281,DKK m,CPM,3.0,organic,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,2,no
-carlsberg,q3_2026,revenue,Revenue (CPM),25281,DKK m,CPM,4.9,reported,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,2,no
-carlsberg,q3_2026,total_volume,Total beverages,40.8,m hl,Beer and soft drinks,0.3,organic,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,6,no
-carlsberg,q3_2026,beer_volume,Beer,26.7,m hl,Beer only,-3.5,organic,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,6,no
-carlsberg,q3_2026,volume_by_region,"Total beverages, Western Europe",17.2,m hl,Beer and soft drinks,0.3,organic,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,6,no
-carlsberg,q3_2026,volume_by_region,"Total beverages, Asia",11.0,m hl,Beer and soft drinks,-6.7,organic,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,6,no
-carlsberg,q3_2026,volume_by_region,"Total beverages, Central & Eastern Europe and India",12.6,m hl,Beer and soft drinks,7.5,organic,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,6,no
-carlsberg,q3_2026,no_alcohol_growth,Alcohol-free brews volume,,,Volume,11,organic,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,2,no
-carlsberg,q3_2026,outlook_2026,Operating profit growth,,,CPM,4 to 6,organic,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,2,no
-carlsberg,fy_2025,operating_profit,Operating profit (CPM),13686,DKK m,"CPM, the base for the 2026 outlook",,,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,2,no
-carlsberg,fy_2025,operating_profit,Operating profit (MPM),13996,DKK m,MPM,5.0,organic,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,23,no
-carlsberg,fy_2025,operating_profit,Operating profit (MPM),13996,DKK m,MPM,22.7,reported,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,23,no
-carlsberg,fy_2025,operating_profit,Operating profit before special items,13356,DKK m,Before special items,17.0,reported,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,24,no
-carlsberg,fy_2025,revenue,Revenue,89095,DKK m,Reported,-0.6,organic,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,23,no
-carlsberg,fy_2025,revenue,Revenue,89095,DKK m,Reported,18.8,reported,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,23,no
-carlsberg,fy_2025,total_volume,Total volume,148.0,m hl,Beer and soft drinks,-2.0,organic,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,23,no
-carlsberg,fy_2025,total_volume,Total volume,148.0,m hl,Beer and soft drinks,17.7,reported,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,23,no
-carlsberg,fy_2025,beer_volume,Beer,99.0,m hl,Beer only,-2.9,organic,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,23,no
-carlsberg,fy_2025,eps,Adjusted earnings per share (MPM),61.0,DKK,MPM,11.1,reported,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,24,no
-carlsberg,fy_2025,eps,Earnings per share,45.1,DKK,Reported,,,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,24,no
-carlsberg,fy_2025,no_alcohol_growth,Alcohol-free brews volume,,,Volume,4,organic,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,10,no
-asahi,9m_2026,revenue,Revenue,2308641,JPY m,IFRS,7.1,reported,files/asahi/asahi_q3_2026_results.pdf,2,no
-asahi,9m_2026,revenue,Revenue,2308641,JPY m,IFRS,-0.3,constant currency,files/asahi/asahi_q3_2026_results.pdf,2,no
-asahi,9m_2026,operating_profit,Core Operating Profit,207064,JPY m,Core,2.3,reported,files/asahi/asahi_q3_2026_results.pdf,2,no
-asahi,9m_2026,operating_profit,Core Operating Profit,207064,JPY m,Core,-6.5,constant currency,files/asahi/asahi_q3_2026_results.pdf,2,no
-asahi,9m_2026,operating_profit,Operating profit,229858,JPY m,IFRS,44.8,reported,files/asahi/asahi_q3_2026_results.pdf,2,no
-asahi,9m_2026,eps,Basic earnings per share,109.07,JPY,IFRS,,,files/asahi/asahi_q3_2026_results.pdf,2,no
-asahi,9m_2026,outlook_2026,Core Operating Profit,291000,JPY m,Core,10.6,reported,files/asahi/asahi_q3_2026_results.pdf,3,no
-asahi,9m_2026,outlook_2026,Core Operating Profit growth,,,Core,3.2,constant currency,files/asahi/asahi_q3_2026_results.pdf,3,no
-asahi,9m_2026,outlook_2026,Revenue growth,,,IFRS,5.4,constant currency,files/asahi/asahi_q3_2026_results.pdf,3,no
-asahi,9m_2026,ebitda,EBITDA,318.3,JPY bn,Core Operating Profit plus depreciation and amortization,4.6,reported,files/asahi/asahi_q3_2026_supplement.pdf,1,no
-asahi,9m_2026,beer_volume,"Beer, beer-like and non-alcohol beer-taste sales volume",,,"Beer categories in Japan, Europe and Oceania",-2.2,,files/asahi/asahi_q3_2026_presentation.pdf,4,no
-asahi,fy_2025,revenue,Revenue,2894676,JPY m,IFRS,-1.5,reported,files/asahi/asahi_fy_2025_results.pdf,2,no
-asahi,fy_2025,revenue,Revenue,2894676,JPY m,IFRS,-1.4,constant currency,files/asahi/asahi_fy_2025_results.pdf,2,no
-asahi,fy_2025,operating_profit,Core Operating Profit,262997,JPY m,Core,-7.8,reported,files/asahi/asahi_fy_2025_results.pdf,2,no
-asahi,fy_2025,operating_profit,Core Operating Profit,262997,JPY m,Core,-7.8,constant currency,files/asahi/asahi_fy_2025_results.pdf,2,no
-asahi,fy_2025,operating_profit,Operating profit,185870,JPY m,IFRS,-30.9,reported,files/asahi/asahi_fy_2025_results.pdf,2,no
-asahi,fy_2025,eps,Basic earnings per share,81.29,JPY,IFRS,,,files/asahi/asahi_fy_2025_results.pdf,2,no
-asahi,fy_2025,ebitda,EBITDA,402.2,JPY bn,Core Operating Profit plus depreciation and amortization,-4.0,reported,files/asahi/asahi_fy_2025_supplement.pdf,1,no
-asahi,fy_2025,eps,Adjusted EPS,98.3,JPY,Adjusted,,,files/asahi/asahi_fy_2025_supplement.pdf,1,no
-molson_coors,q3_2026,revenue,Net sales,2926.5,USD m,U.S. GAAP,-1.6,reported,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,no
-molson_coors,q3_2026,revenue,Net sales,2926.5,USD m,U.S. GAAP,-1.2,constant currency,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,no
-molson_coors,q3_2026,total_volume,Financial volume,18.809,m hl,Financial volume,-3.0,reported,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,no
-molson_coors,q3_2026,brand_volume,Brand volume,19.376,m hl,Brand volume,-4.9,reported,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,no
-molson_coors,q3_2026,pre_tax_profit,Underlying income before income taxes,349.0,USD m,Underlying (Non-GAAP),-18.1,reported,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,no
-molson_coors,q3_2026,pre_tax_profit,Underlying income before income taxes,349.0,USD m,Underlying (Non-GAAP),-17.4,constant currency,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,no
-molson_coors,q3_2026,pre_tax_profit,U.S. GAAP income before income taxes,342.2,USD m,U.S. GAAP,,,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,no
-molson_coors,q3_2026,ebitda,Underlying EBITDA,592.1,USD m,Underlying (Non-GAAP),,,files/molson_coors/molson_coors_q3_2026_press-release.pdf,20,no
-molson_coors,q3_2026,eps,Underlying diluted EPS,1.46,USD,Underlying (Non-GAAP),-12.6,reported,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,no
-molson_coors,q3_2026,eps,U.S. GAAP diluted EPS,1.45,USD,U.S. GAAP,,,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,no
-molson_coors,q3_2026,outlook_2026,Net sales growth,,,U.S. GAAP,-2 to -1,constant currency,files/molson_coors/molson_coors_q3_2026_press-release.pdf,6,no
-molson_coors,q3_2026,outlook_2026,Underlying income before income taxes growth,,,Underlying (Non-GAAP),-24 to -21,constant currency,files/molson_coors/molson_coors_q3_2026_press-release.pdf,6,no
-molson_coors,q3_2026,outlook_2026,Underlying EPS growth,,,Underlying (Non-GAAP),-19 to -16,,files/molson_coors/molson_coors_q3_2026_press-release.pdf,6,no
-molson_coors,fy_2025,revenue,Net sales,11140.8,USD m,U.S. GAAP,-4.2,reported,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,no
-molson_coors,fy_2025,revenue,Net sales,11140.8,USD m,U.S. GAAP,-4.8,constant currency,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,no
-molson_coors,fy_2025,total_volume,Financial volume,72.810,m hl,Financial volume,-8.6,reported,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,no
-molson_coors,fy_2025,brand_volume,Brand volume,74.553,m hl,Brand volume,-5.4,reported,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,no
-molson_coors,fy_2025,pre_tax_profit,Underlying income before income taxes,1385.4,USD m,Underlying (Non-GAAP),-14.0,reported,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,no
-molson_coors,fy_2025,pre_tax_profit,Underlying income before income taxes,1385.4,USD m,Underlying (Non-GAAP),-14.7,constant currency,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,no
-molson_coors,fy_2025,pre_tax_profit,U.S. GAAP loss before income taxes,-2518.0,USD m,U.S. GAAP,,,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,no
-molson_coors,fy_2025,ebitda,Underlying EBITDA,2315.3,USD m,Underlying (Non-GAAP),,,files/molson_coors/molson_coors_fy_2025_press-release.pdf,21,no
-molson_coors,fy_2025,eps,Underlying diluted EPS,5.42,USD,Underlying (Non-GAAP),-9.1,reported,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,no
-molson_coors,fy_2025,eps,U.S. GAAP diluted loss per share,-10.75,USD,U.S. GAAP,,,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,no
+abi,q3_2026,revenue,Revenue,16512,USD m,Reported,4.9,organic,files/abi/abi_q3_2026_press-release.pdf,1,yes
+abi,q3_2026,revenue,Revenue,16512,USD m,Reported,9.1,reported,files/abi/abi_q3_2026_press-release.pdf,1,yes
+abi,q3_2026,total_volume,Volumes,142.313,m hl,Beer and non-beer,0.4,organic,files/abi/abi_q3_2026_press-release.pdf,5,yes
+abi,q3_2026,beer_volume,Beer volumes,124.370,m hl,Beer only,-0.1,organic,files/abi/abi_q3_2026_press-release.pdf,5,yes
+abi,q3_2026,volume_by_region,"Volumes, China",,,Beer and non-beer,-16.8,organic,files/abi/abi_q3_2026_press-release.pdf,8,yes
+abi,q3_2026,operating_profit,Normalized EBIT,4538,USD m,Normalized,6.0,organic,files/abi/abi_q3_2026_press-release.pdf,5,yes
+abi,q3_2026,ebitda,Normalized EBITDA,5957,USD m,Normalized,3.9,organic,files/abi/abi_q3_2026_press-release.pdf,5,yes
+abi,q3_2026,eps,Underlying EPS,1.21,USD,Underlying,22.4,reported,files/abi/abi_q3_2026_press-release.pdf,1,yes
+abi,q3_2026,eps,Underlying EPS,1.21,USD,Underlying,13.9,constant currency,files/abi/abi_q3_2026_press-release.pdf,1,yes
+abi,q3_2026,eps,Basic EPS,0.81,USD,Reported,,,files/abi/abi_q3_2026_press-release.pdf,5,yes
+abi,q3_2026,no_alcohol_growth,No-alcohol beer revenue,,,"Revenue, not volume",35,organic,files/abi/abi_q3_2026_press-release.pdf,3,yes
+abi,q3_2026,outlook_2026,EBITDA growth,,,EBITDA,4 to 8,,files/abi/abi_q3_2026_press-release.pdf,4,yes
+abi,fy_2025,revenue,Revenue,59320,USD m,Reported,2.0,organic,files/abi/abi_fy_2025_press-release.pdf,1,yes
+abi,fy_2025,revenue,Revenue,59320,USD m,Reported,-0.8,reported,files/abi/abi_fy_2025_press-release.pdf,1,yes
+abi,fy_2025,total_volume,Volumes,561.100,m hl,Beer and non-beer,-2.3,organic,files/abi/abi_fy_2025_press-release.pdf,6,yes
+abi,fy_2025,beer_volume,Beer volumes,484.187,m hl,Beer only,-2.6,organic,files/abi/abi_fy_2025_press-release.pdf,6,yes
+abi,fy_2025,operating_profit,Normalized EBIT,15854,USD m,Normalized,7.0,organic,files/abi/abi_fy_2025_press-release.pdf,6,yes
+abi,fy_2025,ebitda,Normalized EBITDA,21223,USD m,Normalized,4.9,organic,files/abi/abi_fy_2025_press-release.pdf,6,yes
+abi,fy_2025,eps,Underlying EPS,3.73,USD,Underlying,6.0,reported,files/abi/abi_fy_2025_press-release.pdf,1,yes
+abi,fy_2025,eps,Underlying EPS,3.73,USD,Underlying,9.4,constant currency,files/abi/abi_fy_2025_press-release.pdf,1,yes
+abi,fy_2025,eps,Basic EPS,3.45,USD,Reported,,,files/abi/abi_fy_2025_press-release.pdf,6,yes
+abi,fy_2025,no_alcohol_growth,No-alcohol beer revenue,,,"Revenue, not volume",34,organic,files/abi/abi_fy_2025_press-release.pdf,2,yes
+heineken,q3_2026,revenue,Net revenue (beia),8090,EUR m,beia,4.6,organic,files/heineken/heineken_q3_2026_trading-update.pdf,1,yes
+heineken,q3_2026,revenue,Revenue,9558,EUR m,IFRS,9.7,reported,files/heineken/heineken_q3_2026_trading-update.pdf,1,yes
+heineken,q3_2026,total_volume,Total volume,76.0,m hl,"All beverages, including licensed",4.8,organic,files/heineken/heineken_q3_2026_trading-update.pdf,1,yes
+heineken,q3_2026,no_alcohol_growth,Low & no-alcohol volume,,,"Volume, includes low-alcohol",double-digit,organic,files/heineken/heineken_q3_2026_trading-update.pdf,3,yes
+heineken,q3_2026,outlook_2026,Operating profit growth,,,beia,2 to 6,organic,files/heineken/heineken_q3_2026_trading-update.pdf,1,yes
+heineken,fy_2025,revenue,Net revenue (beia),28890,EUR m,beia,1.6,organic,files/heineken/heineken_fy_2025_results.pdf,1,yes
+heineken,fy_2025,revenue,Net revenue,28753,EUR m,IFRS,-3.6,reported,files/heineken/heineken_fy_2025_results.pdf,1,yes
+heineken,fy_2025,revenue,Revenue (beia),34395,EUR m,beia,0.2,organic,files/heineken/heineken_fy_2025_results.pdf,1,yes
+heineken,fy_2025,revenue,Revenue,34257,EUR m,IFRS,-4.7,reported,files/heineken/heineken_fy_2025_results.pdf,1,yes
+heineken,fy_2025,total_volume,Total volume,281.6,m hl,"All beverages, including licensed",-1.2,organic,files/heineken/heineken_fy_2025_results.pdf,3,yes
+heineken,fy_2025,operating_profit,Operating profit (beia),4385,EUR m,beia,4.4,organic,files/heineken/heineken_fy_2025_results.pdf,1,yes
+heineken,fy_2025,operating_profit,Operating profit,3406,EUR m,IFRS,-3.2,reported,files/heineken/heineken_fy_2025_results.pdf,1,yes
+heineken,fy_2025,eps,Diluted EPS (beia),4.78,EUR,beia,3.6,constant currency,files/heineken/heineken_fy_2025_results.pdf,1,yes
+heineken,fy_2025,eps,Diluted EPS,3.38,EUR,IFRS,94.3,reported,files/heineken/heineken_fy_2025_results.pdf,1,yes
+heineken,fy_2025,no_alcohol_growth,Low & no-alcohol volume,,,"Volume, includes low-alcohol",low-single-digit,,files/heineken/heineken_fy_2025_results.pdf,5,yes
+carlsberg,q3_2026,revenue,Revenue (CPM),25281,DKK m,CPM,3.0,organic,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,2,yes
+carlsberg,q3_2026,revenue,Revenue (CPM),25281,DKK m,CPM,4.9,reported,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,2,yes
+carlsberg,q3_2026,total_volume,Total beverages,40.8,m hl,Beer and soft drinks,0.3,organic,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,6,yes
+carlsberg,q3_2026,beer_volume,Beer,26.7,m hl,Beer only,-3.5,organic,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,6,yes
+carlsberg,q3_2026,volume_by_region,"Total beverages, Western Europe",17.2,m hl,Beer and soft drinks,0.3,organic,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,6,yes
+carlsberg,q3_2026,volume_by_region,"Total beverages, Asia",11.0,m hl,Beer and soft drinks,-6.7,organic,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,6,yes
+carlsberg,q3_2026,volume_by_region,"Total beverages, Central & Eastern Europe and India",12.6,m hl,Beer and soft drinks,7.5,organic,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,6,yes
+carlsberg,q3_2026,no_alcohol_growth,Alcohol-free brews volume,,,Volume,11,organic,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,2,yes
+carlsberg,q3_2026,outlook_2026,Operating profit growth,,,CPM,4 to 6,organic,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,2,yes
+carlsberg,fy_2025,operating_profit,Operating profit (CPM),13686,DKK m,"CPM, the base for the 2026 outlook",,,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf,2,yes
+carlsberg,fy_2025,operating_profit,Operating profit (MPM),13996,DKK m,MPM,5.0,organic,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,23,yes
+carlsberg,fy_2025,operating_profit,Operating profit (MPM),13996,DKK m,MPM,22.7,reported,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,23,yes
+carlsberg,fy_2025,operating_profit,Operating profit before special items,13356,DKK m,Before special items,17.0,reported,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,24,yes
+carlsberg,fy_2025,revenue,Revenue,89095,DKK m,Reported,-0.6,organic,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,23,yes
+carlsberg,fy_2025,revenue,Revenue,89095,DKK m,Reported,18.8,reported,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,23,yes
+carlsberg,fy_2025,total_volume,Total volume,148.0,m hl,Beer and soft drinks,-2.0,organic,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,23,yes
+carlsberg,fy_2025,total_volume,Total volume,148.0,m hl,Beer and soft drinks,17.7,reported,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,23,yes
+carlsberg,fy_2025,beer_volume,Beer,99.0,m hl,Beer only,-2.9,organic,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,23,yes
+carlsberg,fy_2025,eps,Adjusted earnings per share (MPM),61.0,DKK,MPM,11.1,reported,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,24,yes
+carlsberg,fy_2025,eps,Earnings per share,45.1,DKK,Reported,,,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,24,yes
+carlsberg,fy_2025,no_alcohol_growth,Alcohol-free brews volume,,,Volume,4,organic,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,10,yes
+asahi,9m_2026,revenue,Revenue,2308641,JPY m,IFRS,7.1,reported,files/asahi/asahi_q3_2026_results.pdf,2,yes
+asahi,9m_2026,revenue,Revenue,2308641,JPY m,IFRS,-0.3,constant currency,files/asahi/asahi_q3_2026_results.pdf,2,yes
+asahi,9m_2026,operating_profit,Core Operating Profit,207064,JPY m,Core,2.3,reported,files/asahi/asahi_q3_2026_results.pdf,2,yes
+asahi,9m_2026,operating_profit,Core Operating Profit,207064,JPY m,Core,-6.5,constant currency,files/asahi/asahi_q3_2026_results.pdf,2,yes
+asahi,9m_2026,operating_profit,Operating profit,229858,JPY m,IFRS,44.8,reported,files/asahi/asahi_q3_2026_results.pdf,2,yes
+asahi,9m_2026,eps,Basic earnings per share,109.07,JPY,IFRS,,,files/asahi/asahi_q3_2026_results.pdf,2,yes
+asahi,9m_2026,outlook_2026,Core Operating Profit,291000,JPY m,Core,10.6,reported,files/asahi/asahi_q3_2026_results.pdf,3,yes
+asahi,9m_2026,outlook_2026,Core Operating Profit growth,,,Core,3.2,constant currency,files/asahi/asahi_q3_2026_results.pdf,3,yes
+asahi,9m_2026,outlook_2026,Revenue growth,,,IFRS,5.4,constant currency,files/asahi/asahi_q3_2026_results.pdf,3,yes
+asahi,9m_2026,ebitda,EBITDA,318.3,JPY bn,Core Operating Profit plus depreciation and amortization,4.6,reported,files/asahi/asahi_q3_2026_supplement.pdf,1,yes
+asahi,9m_2026,beer_volume,"Beer, beer-like and non-alcohol beer-taste sales volume",,,"Beer categories in Japan, Europe and Oceania",-2.2,,files/asahi/asahi_q3_2026_presentation.pdf,4,yes
+asahi,fy_2025,revenue,Revenue,2894676,JPY m,IFRS,-1.5,reported,files/asahi/asahi_fy_2025_results.pdf,2,yes
+asahi,fy_2025,revenue,Revenue,2894676,JPY m,IFRS,-1.4,constant currency,files/asahi/asahi_fy_2025_results.pdf,2,yes
+asahi,fy_2025,operating_profit,Core Operating Profit,262997,JPY m,Core,-7.8,reported,files/asahi/asahi_fy_2025_results.pdf,2,yes
+asahi,fy_2025,operating_profit,Core Operating Profit,262997,JPY m,Core,-7.8,constant currency,files/asahi/asahi_fy_2025_results.pdf,2,yes
+asahi,fy_2025,operating_profit,Operating profit,185870,JPY m,IFRS,-30.9,reported,files/asahi/asahi_fy_2025_results.pdf,2,yes
+asahi,fy_2025,eps,Basic earnings per share,81.29,JPY,IFRS,,,files/asahi/asahi_fy_2025_results.pdf,2,yes
+asahi,fy_2025,ebitda,EBITDA,402.2,JPY bn,Core Operating Profit plus depreciation and amortization,-4.0,reported,files/asahi/asahi_fy_2025_supplement.pdf,1,yes
+asahi,fy_2025,eps,Adjusted EPS,98.3,JPY,Adjusted,,,files/asahi/asahi_fy_2025_supplement.pdf,1,yes
+molson_coors,q3_2026,revenue,Net sales,2926.5,USD m,U.S. GAAP,-1.6,reported,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,yes
+molson_coors,q3_2026,revenue,Net sales,2926.5,USD m,U.S. GAAP,-1.2,constant currency,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,yes
+molson_coors,q3_2026,total_volume,Financial volume,18.809,m hl,Financial volume,-3.0,reported,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,yes
+molson_coors,q3_2026,brand_volume,Brand volume,19.376,m hl,Brand volume,-4.9,reported,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,yes
+molson_coors,q3_2026,pre_tax_profit,Underlying income before income taxes,349.0,USD m,Underlying (Non-GAAP),-18.1,reported,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,yes
+molson_coors,q3_2026,pre_tax_profit,Underlying income before income taxes,349.0,USD m,Underlying (Non-GAAP),-17.4,constant currency,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,yes
+molson_coors,q3_2026,pre_tax_profit,U.S. GAAP income before income taxes,342.2,USD m,U.S. GAAP,,,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,yes
+molson_coors,q3_2026,ebitda,Underlying EBITDA,592.1,USD m,Underlying (Non-GAAP),,,files/molson_coors/molson_coors_q3_2026_press-release.pdf,20,yes
+molson_coors,q3_2026,eps,Underlying diluted EPS,1.46,USD,Underlying (Non-GAAP),-12.6,reported,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,yes
+molson_coors,q3_2026,eps,U.S. GAAP diluted EPS,1.45,USD,U.S. GAAP,,,files/molson_coors/molson_coors_q3_2026_press-release.pdf,2,yes
+molson_coors,q3_2026,outlook_2026,Net sales growth,,,U.S. GAAP,-2 to -1,constant currency,files/molson_coors/molson_coors_q3_2026_press-release.pdf,6,yes
+molson_coors,q3_2026,outlook_2026,Underlying income before income taxes growth,,,Underlying (Non-GAAP),-24 to -21,constant currency,files/molson_coors/molson_coors_q3_2026_press-release.pdf,6,yes
+molson_coors,q3_2026,outlook_2026,Underlying EPS growth,,,Underlying (Non-GAAP),-19 to -16,,files/molson_coors/molson_coors_q3_2026_press-release.pdf,6,yes
+molson_coors,fy_2025,revenue,Net sales,11140.8,USD m,U.S. GAAP,-4.2,reported,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,yes
+molson_coors,fy_2025,revenue,Net sales,11140.8,USD m,U.S. GAAP,-4.8,constant currency,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,yes
+molson_coors,fy_2025,total_volume,Financial volume,72.810,m hl,Financial volume,-8.6,reported,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,yes
+molson_coors,fy_2025,brand_volume,Brand volume,74.553,m hl,Brand volume,-5.4,reported,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,yes
+molson_coors,fy_2025,pre_tax_profit,Underlying income before income taxes,1385.4,USD m,Underlying (Non-GAAP),-14.0,reported,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,yes
+molson_coors,fy_2025,pre_tax_profit,Underlying income before income taxes,1385.4,USD m,Underlying (Non-GAAP),-14.7,constant currency,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,yes
+molson_coors,fy_2025,pre_tax_profit,U.S. GAAP loss before income taxes,-2518.0,USD m,U.S. GAAP,,,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,yes
+molson_coors,fy_2025,ebitda,Underlying EBITDA,2315.3,USD m,Underlying (Non-GAAP),,,files/molson_coors/molson_coors_fy_2025_press-release.pdf,21,yes
+molson_coors,fy_2025,eps,Underlying diluted EPS,5.42,USD,Underlying (Non-GAAP),-9.1,reported,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,yes
+molson_coors,fy_2025,eps,U.S. GAAP diluted loss per share,-10.75,USD,U.S. GAAP,,,files/molson_coors/molson_coors_fy_2025_press-release.pdf,2,yes
