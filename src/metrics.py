@@ -80,7 +80,8 @@ class Metrics:
         ids = [id_ for id_ in ids if id_ in BREWERS]
         measure = re.sub(r"[\s-]+", "_", measure.strip().lower())
         period = period.strip().lower()
-        # Asahi publishes no quarter on its own, so offer its nine months, clearly labelled.
+        # Asahi gives only revenue and core operating profit for the quarter on its own. For
+        # anything else, offer its nine months, clearly labelled.
         periods = ["q3_2026", "9m_2026"] if period == "q3_2026" else [period]
 
         rows = self._query(
@@ -89,6 +90,10 @@ class Metrics:
             "AND (period = ? OR brewer_id = 'asahi') ORDER BY brewer, company_term, growth_basis",
             [ids, measure, periods, period],
         )
+
+        in_quarter = any(r["brewer"] == "Asahi" and r["period"] == "q3_2026" for r in rows)
+        if in_quarter:
+            rows = [r for r in rows if r["period"] != "9m_2026"]
 
         notes = []
         if unknown:
@@ -113,9 +118,7 @@ class Metrics:
         if period == "q3_2026" and any(r["period"] == "9m_2026" for r in rows):
             notes.append(
                 "These Asahi figures cover nine months (January to September 2026), not the third "
-                "quarter. Say so, and don't rank them against a quarter. Asahi does publish some "
-                "third-quarter figures, but they aren't available here, so never say that it "
-                "doesn't report them."
+                "quarter. Say so, and don't rank them against a quarter."
             )
         currencies = {r["unit"].split()[0] for r in rows if r["unit"]} & {
             "USD",

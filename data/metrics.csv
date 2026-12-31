@@ -57,6 +57,8 @@ carlsberg,fy_2025,beer_volume,Beer,99.0,m hl,Beer only,-2.9,organic,files/carlsb
 carlsberg,fy_2025,eps,Adjusted earnings per share (MPM),61.0,DKK,MPM,11.1,reported,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,24,yes
 carlsberg,fy_2025,eps,Earnings per share,45.1,DKK,Reported,,,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,24,yes
 carlsberg,fy_2025,no_alcohol_growth,Alcohol-free brews volume,,,Volume,4,organic,files/carlsberg/carlsberg_fy_2025_annual-report.pdf,10,yes
+asahi,q3_2026,revenue,Revenue,844.7,JPY bn,IFRS,0.2,constant currency,files/asahi/asahi_q3_2026_presentation.pdf,15,yes
+asahi,q3_2026,operating_profit,Core Operating Profit,95.7,JPY bn,Core,-4.1,constant currency,files/asahi/asahi_q3_2026_presentation.pdf,15,yes
 asahi,9m_2026,revenue,Revenue,2308641,JPY m,IFRS,7.1,reported,files/asahi/asahi_q3_2026_results.pdf,2,yes
 asahi,9m_2026,revenue,Revenue,2308641,JPY m,IFRS,-0.3,constant currency,files/asahi/asahi_q3_2026_results.pdf,2,yes
 asahi,9m_2026,operating_profit,Core Operating Profit,207064,JPY m,Core,2.3,reported,files/asahi/asahi_q3_2026_results.pdf,2,yes

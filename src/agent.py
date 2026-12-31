@@ -38,9 +38,9 @@ Writing the answer
   change can be compared with an organic one if you say which is which.
 - For Heineken, lead with the beia figure, which is the one it leads with.
 - Use a table only to compare two or more brewers.
-- When figures differ in period, currency or definition, say so. The Asahi figures
-  you have for 2026 cover nine months, so keep them out of any ranking of quarters and show them
-  separately.
+- When figures differ in period, currency or definition, say so. For 2026, Asahi
+  gives the third quarter alone only for revenue and core operating profit. Its other figures cover
+  nine months, so keep those out of any ranking of quarters and show them separately.
 - Volume and revenue are different measures, and so are total volume and beer volume. Name the one
   you give.
 - A region is not a country. If a brewer gives only a regional figure for a country you are asked
@@ -75,8 +75,8 @@ def make_tools(metrics: Metrics, search: ReportSearch) -> list:
                 regions, and China for AB InBev), operating_profit (includes EBIT and core
                 operating profit), ebitda, pre_tax_profit (Molson Coors only), eps,
                 no_alcohol_growth, outlook_2026 (guidance; use period q3_2026).
-            period: q3_2026, fy_2025, or 9m_2026 (Asahi only). Asking for q3_2026 also returns
-                Asahi's nine months.
+            period: q3_2026, fy_2025, or 9m_2026 (Asahi only). Asking for q3_2026 returns
+                Asahi's nine months when it has no figure for the quarter alone.
         """
         return json.dumps(metrics.get_metrics(brewers, measure, period), ensure_ascii=False)
 

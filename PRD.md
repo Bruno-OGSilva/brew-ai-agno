@@ -218,7 +218,7 @@ Heineken's and Carlsberg's annual reports hold about 69% of all the words, and t
 **Process:** Claude Code drafts the rows from the PDFs with `checked = no`. Bruno checks each against its page. `get_metrics` returns only rows marked `yes`.
 
 **Known traps**
-- **Asahi reports nine months, not a quarter.** Its Q3 figures are `9m_2026`. Never rank them against a quarter without saying so.
+- **Asahi's main results cover nine months, not a quarter.** Those figures are `9m_2026`. Never rank them against a quarter without saying so. Only revenue and core operating profit are given for Q3 alone, on page 15 of the Q3 presentation. That table is an image, so search can't read it.
 - **Carlsberg has three 2025 operating profits:** DKK 13,356M before special items, 13,996M (MPM) and 13,686M (CPM). Each needs its own row.
 - **Carlsberg's outlook changed.** It is 4% to 6% in the Q3 statement. The annual report's 2% to 6% is out of date.
 - **Heineken has several revenue lines.** Net revenue (beia) is the one it leads with.
@@ -298,7 +298,7 @@ This keeps the app open to a recruiter with two minutes, while a stranger can't 
 1. **Saved answers.** The four starter questions and five brewer buttons read from `saved_answers.json`, so they make no API calls. Generate them with the finished agent, and Bruno approves each one. Don't copy the mockup's answers: they came from public web sources and have not all been checked against the files.
 2. **Access code.** One shared code that Bruno puts on his CV or sends by message. Compare it with `hmac.compare_digest`. Use at least 12 random characters. Allow 5 tries per session. Check it on the server only. The mockup's demo code sits in its JavaScript, so don't copy that part.
 3. **App limits.** 15 typed questions per session, 100 per day across everyone, 500 characters per question. Check the limits before calling OpenAI.
-4. **OpenAI hard limit.** This is the one that really protects the money. Create a separate OpenAI project and key for this app, set a monthly limit of $10 and turn on "Enforce a hard limit". Keep auto-recharge off.
+4. **OpenAI hard limit.** This is the one that really protects the money. The account holds $10 of prepaid credit with auto-recharge off, so spending stops when it runs out.
 
 A page refresh starts a new session, and the daily counter resets if the host restarts. That is acceptable, because the OpenAI limit still holds.
 
@@ -364,4 +364,4 @@ A page refresh starts a new session, and the daily counter resets if the host re
 
 ## 14. Open questions for Bruno
 
-1. Is $10 a month the right spending limit? Needed before M5.
+None at the moment.

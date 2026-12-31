@@ -64,7 +64,7 @@ Decisions that span several files:
 
 - **Checked figures only.** Claude drafts `metrics.csv` rows with `checked = no`, and they become `yes` only after a check against the page. For the first 100 rows, Bruno checked 10 and had Claude compare the other 90 with their source lines, so don't claim they were all checked by hand. Ask Bruno before marking new rows `yes`. `get_metrics` returns only `yes` rows.
 - **`metrics.csv` conventions.** Everything is stored and returned as text. Growth can be a range (`4 to 6`) or words (`double-digit`). A blank `growth_basis` means the report doesn't state one. A figure with both organic and reported growth has two rows. Regions use the measure `volume_by_region`, so they never mix with group totals. AB InBev volumes are in million hl, though it prints thousands. Never fill in a growth rate the report doesn't print.
-- **Asking for `q3_2026` also returns Asahi's `9m_2026` rows**, with a note not to rank them against a quarter.
+- **Asking for `q3_2026` returns Asahi's `9m_2026` rows when it has no Q3 row for that measure**, with a note not to rank them against a quarter.
 - **Search priorities** come from `documents.csv`. Priorities 1 and 2 are searched first; 3 (the Heineken and Carlsberg annual reports, about 69% of all words) is added only if fewer than 3 useful passages come back; 0 (the Carlsberg workbook) never goes into search. Multi-brewer questions search each brewer separately.
 - **Hybrid search is our own, not Agno's.** Agno's `SearchType.hybrid` (3.3.6) only keyword-matches pages containing the query's first word, and found none of the "why" pages. `src/search.py` queries Chroma directly, merges vector and BM25 rankings, and lifts priority 1 documents.
 - **Always pass `report_period` when the question implies one.** Search strips the brewer and period words that its filters cover. Without the period filter, only 2 of the 4 "why" questions found their page in the top 6.
@@ -75,7 +75,7 @@ Decisions that span several files:
 
 ## Data traps
 
-- Asahi's main results cover nine months, so its figures have period `9m_2026`. Never rank them against quarters without saying so. It does publish Q3-only revenue and core operating profit (Q3 2026 presentation, PDF page 15), but as an image that text search can't see. They aren't in `metrics.csv` yet.
+- Asahi's main results cover nine months, so its figures have period `9m_2026`. Never rank them against quarters without saying so. Only revenue and core operating profit are given for Q3 alone (Q3 2026 presentation, PDF page 15, an image that search can't read).
 - Carlsberg has three 2025 operating profits: DKK 13,356M before special items, 13,996M (MPM) and 13,686M (CPM). Always name the measure.
 - Carlsberg's 2026 outlook is 4% to 6% (Q3 statement). The annual report's 2% to 6% is out of date.
 - Heineken's lead revenue figure is net revenue (beia), not revenue.
