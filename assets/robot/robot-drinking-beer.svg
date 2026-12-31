@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="644" height="524" role="img" aria-label="A robot at the bar drinking a draft beer" viewBox="16 26 322 262"><style>.sip{transform-origin:220px 206px;animation:sip 5s ease-in-out infinite}@keyframes sip{0%,45%,100%{transform:rotate(0)}65%,80%{transform:rotate(14deg)}}@media (prefers-reduced-motion:reduce){.sip{animation:none}}</style>
+<rect x="46" y="98" width="18" height="54" rx="8" fill="#F2A93B"></rect>
+<rect x="43" y="146" width="24" height="124" rx="6" fill="#5B6B6E"></rect>
+<path d="M62 168H84V188" fill="none" stroke="#5B6B6E" stroke-width="12" stroke-linejoin="round"></path>
+<path d="M124 204Q92 214 98 254" fill="none" stroke="#0E3B43" stroke-width="20" stroke-linecap="round"></path>
+<circle cx="99" cy="256" r="13" fill="#F2A93B"></circle>
+<rect x="156" y="156" width="28" height="28" fill="#5B6B6E"></rect>
+<path d="M170 64V44" stroke="#0E3B43" stroke-width="6"></path>
+<circle cx="170" cy="40" r="9" fill="#F2A93B"></circle>
+<rect x="84" y="96" width="18" height="36" rx="7" fill="#5B6B6E"></rect>
+<rect x="238" y="96" width="18" height="36" rx="7" fill="#5B6B6E"></rect>
+<rect x="98" y="60" width="144" height="104" rx="28" fill="#FFFFFF" stroke="#0E3B43" stroke-width="6"></rect>
+<rect x="114" y="76" width="112" height="72" rx="18" fill="#0E3B43"></rect>
+<path d="M134 104q9-13 18 0M188 104q9-13 18 0" fill="none" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"></path>
+<rect x="108" y="178" width="124" height="92" rx="22" fill="#0E3B43"></rect>
+<rect x="142" y="204" width="40" height="9" rx="3" fill="#F2A93B"></rect>
+<rect x="142" y="219" width="28" height="9" rx="3" fill="#FFFFFF"></rect>
+<rect x="142" y="234" width="52" height="9" rx="3" fill="#FFFFFF"></rect>
+<g class="sip">
+<g transform="translate(244 138) rotate(-30)">
+<path d="M26-16H36Q46-16 46-6V10Q46 20 36 20H26" fill="none" stroke="#5B6B6E" stroke-width="8"></path>
+<rect x="-27" y="-30" width="54" height="66" rx="8" fill="#F2A93B" stroke="#5B6B6E" stroke-width="5"></rect>
+<path d="M-12-6V24M2-6V24M15-6V24" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".6"></path>
+<path d="M-32-20a12 12 0 0 1 8-20a14 14 0 0 1 24-5a14 14 0 0 1 24 5a12 12 0 0 1 8 20z" fill="#FFFFFF" stroke="#5B6B6E" stroke-width="4" stroke-linejoin="round"></path>
+</g>
+<path d="M220 206Q306 220 286 126" fill="none" stroke="#0E3B43" stroke-width="20" stroke-linecap="round"></path>
+<circle cx="284" cy="120" r="14" fill="#F2A93B"></circle>
+</g>
+<path d="M146 134a9 9 0 0 1 8-13a11 11 0 0 1 16-2a11 11 0 0 1 16 2a9 9 0 0 1 8 13q-12 5-24-2q-12 7-24 2z" fill="#FFFFFF"></path>
+<rect x="20" y="268" width="314" height="16" rx="4" fill="#0E3B43"></rect>
+</svg>

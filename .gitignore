@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Brewer reports: not ours to republish
+files/
+
+# Search index and local databases (the index holds the reports' full text)
+tmp/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Local tools and OS
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+
+# Held back from the public repo for now: brewer logos and course examples
+assets/logos/
+design/*.zip
+reference/
