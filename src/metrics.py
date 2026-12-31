@@ -112,8 +112,10 @@ class Metrics:
             )
         if period == "q3_2026" and any(r["period"] == "9m_2026" for r in rows):
             notes.append(
-                "Asahi's figures cover nine months (January to September 2026), not the third "
-                "quarter. Say so, and don't rank them against a quarter."
+                "These Asahi figures cover nine months (January to September 2026), not the third "
+                "quarter. Say so, and don't rank them against a quarter. Asahi does publish some "
+                "third-quarter figures, but they aren't available here, so never say that it "
+                "doesn't report them."
             )
         currencies = {r["unit"].split()[0] for r in rows if r["unit"]} & {
             "USD",

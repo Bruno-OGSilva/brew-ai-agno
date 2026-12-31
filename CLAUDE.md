@@ -18,7 +18,7 @@ Brewer Financial Chat: a public, English-only Streamlit portfolio app that answe
 
 ## Current state
 
-As of 2026-12-30, M1 to M3 are done. M4 (agent) is in progress on branch `m4-agent`. `app.py` is still the temporary hosting check that M5 replaces. Update this section as milestones land.
+As of 2026-12-30, M1 to M3 are done. M4 (agent) is built on branch `m4-agent` and awaits Bruno's review; `gpt-6.1-terra` at low effort is the chosen model. `app.py` is still the temporary hosting check that M5 replaces. Update this section as milestones land.
 
 `data/documents.csv` maps each report's `original_file` to its new `file` name; `tests/test_questions.csv` uses the new names. Both CSVs start with a UTF-8 BOM, so read them with `utf-8-sig`.
 
@@ -41,7 +41,13 @@ uv run streamlit run scripts/review_metrics.py  # Bruno's page for checking metr
 uv run python scripts/rename_files.py     # rename dry run; add --apply to rename
 ```
 
-Planned for M4: `tests/run_questions.py` (runs the 20 evaluation questions and calls the paid OpenAI API).
+```bash
+uv run python -m tests.run_questions                                  # 20 test questions, about $0.13 on Terra
+uv run python -m tests.run_questions --questions extra_questions.csv  # 10 questions the agent wasn't tuned on
+uv run python -m tests.run_questions --ids 7,9                        # only these; nothing is saved
+```
+
+After changing the agent's instructions, tools or data, rerun both question sets and read the answers. The runner flags figures that no tool returned, pages that weren't looked up and unknown source titles, but it can't judge meaning. Results are saved in `tests/results/`. Luna is about 10 times cheaper but dropped one of Carlsberg's three operating profits in repeated runs.
 
 ## Architecture
 
@@ -69,7 +75,7 @@ Decisions that span several files:
 
 ## Data traps
 
-- Asahi reports nine months, not a quarter: its Q3 figures have period `9m_2026`. Never rank them against quarters without saying so.
+- Asahi's main results cover nine months, so its figures have period `9m_2026`. Never rank them against quarters without saying so. It does publish Q3-only revenue and core operating profit (Q3 2026 presentation, PDF page 15), but as an image that text search can't see. They aren't in `metrics.csv` yet.
 - Carlsberg has three 2025 operating profits: DKK 13,356M before special items, 13,996M (MPM) and 13,686M (CPM). Always name the measure.
 - Carlsberg's 2026 outlook is 4% to 6% (Q3 statement). The annual report's 2% to 6% is out of date.
 - Heineken's lead revenue figure is net revenue (beia), not revenue.

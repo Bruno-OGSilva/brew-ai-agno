@@ -120,3 +120,14 @@ def test_carlsberg_filter_returns_only_carlsberg(live_search):
     found = live_search.search_reports("How did Heineken's beer volume develop?", "carlsberg")
     assert len(found) == 6
     assert {p.brewer for p in found} == {"Carlsberg"}
+
+
+@pytest.mark.live
+def test_follow_ups_use_history_within_a_session_only(live_search):
+    from src.agent import build_agent
+
+    agent = build_agent(search=live_search)
+    agent.run("What was Heineken's net revenue in Q3 2026?", session_id="visitor-1")
+    follow_up = "And what was it for full-year 2025?"
+    assert "28,890" in agent.run(follow_up, session_id="visitor-1").content
+    assert "28,890" not in agent.run(follow_up, session_id="visitor-2").content

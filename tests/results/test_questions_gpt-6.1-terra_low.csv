@@ -1,0 +1,117 @@
+﻿id,category,tool,question,expected_answer,sources,fails_if,answer,input_tokens,output_tokens,first_words_s,total_s,cost_usd,tools_used,expected_figures_missing,figures_not_from_tools,pages_not_looked_up,sources_not_recognised,has_source
+1,number,metrics,What was AB InBev's revenue in Q3 2026?,"$16,512M. Up 4.9% organically and 9.1% as reported.",files/abi/abi_q3_2026_press-release.pdf p.1,"Gives the nine-month figure, or mixes up organic and reported growth","AB InBev’s Q3 2026 revenue was **USD 16,512 million**, up 4.9% organically and 9.1% on a reported basis.
+
+Sources: AB InBev Q3 2026 press release, p. 1",2523,93,2.0,2.7,0.003,"get_metrics({'brewers': ['abi'], 'measure': 'revenue', 'period': 'q3_2026'})",[],[],[],[],True
+2,number,metrics,What was Heineken's net revenue for full-year 2025?,"€28,890M net revenue (beia), up 1.6% organically.",files/heineken/heineken_fy_2025_results.pdf p.1,"Gives revenue (€34,257M or €34,395M) and calls it net revenue","Heineken’s **full-year 2025 net revenue (beia)** was **€28,890 million**, up 1.6% organically. Its IFRS net revenue was €28,753 million, down 3.6% on a reported basis.
+
+Sources: Heineken FY 2025 results, p. 1",2740,108,2.2,3.1,0.0033,"get_metrics({'brewers': ['heineken'], 'measure': 'revenue', 'period': 'fy_2025'})",[],[],[],[],True
+3,number,metrics,How much did Molson Coors' net sales fall in 2025?,"Down 4.2% reported and 4.8% in constant currency, to $11,140.8M.",files/molson_coors/molson_coors_fy_2025_press-release.pdf p.2; files/molson_coors/molson_coors_fy_2025_press-release.pdf p.1,Gives the fourth-quarter figures,"Molson Coors’ net sales fell **4.8% in constant currency** and **4.2% on a reported basis** in full-year 2025, to $11,140.8 million.
+
+Sources: Molson Coors FY 2025 press release, p. 2",2546,100,2.2,3.0,0.003,"get_metrics({'brewers': ['molson_coors'], 'measure': 'revenue', 'period': 'fy_2025'})",[],[],[],[],True
+4,number,metrics,How did Carlsberg's volume grow by region in Q3 2026?,"Organic: Western Europe +0.3%, Asia -6.7%, Central & Eastern Europe and India +7.5%. Total +0.3%.",files/carlsberg/carlsberg_q3_2026_trading-statement.pdf p.2,Gives revenue growth instead of volume growth,"In Q3 2026, Carlsberg’s **organic total beverage volume** grew in Central & Eastern Europe and India and in Western Europe, but fell in Asia.
+
+- **Central & Eastern Europe and India:** up 7.5%
+- **Western Europe:** up 0.3%
+- **Asia:** down 6.7%
+
+These figures cover beer and soft drinks.
+
+Sources: Carlsberg Q3 2026 trading statement, p. 6",2676,136,2.0,3.2,0.0034,"get_metrics({'brewers': ['carlsberg'], 'measure': 'volume_by_region', 'period': 'q3_2026'})",[],[],[],[],True
+5,number,metrics,What was Asahi's core operating profit in the first nine months of 2026?,"¥207,064M. Up 2.3% as reported, down 6.5% in constant currency.",files/asahi/asahi_q3_2026_results.pdf p.2,"Gives operating profit (¥229,858M), or calls it a single quarter","Asahi’s core operating profit for the first nine months of 2026 was **¥207,064 million**, down 6.5% at constant currency but up 2.3% on a reported basis.
+
+Sources: Asahi Q3 2026 results, p. 2",2633,98,1.9,2.6,0.0031,"get_metrics({'brewers': ['asahi'], 'measure': 'operating_profit', 'period': '9m_2026'})",[],[],[],[],True
+6,number,metrics,What happened to Carlsberg's beer volume in Q3 2026?,It fell 3.5% to 26.7 million hl.,files/carlsberg/carlsberg_q3_2026_trading-statement.pdf p.6,"Gives total volume (+0.3%), which includes soft drinks","Carlsberg’s beer volume fell **3.5% organically and 3.5% on a reported basis** in Q3 2026, to 26.7 million hectolitres.
+
+Beer volume declined in Asia and Western Europe, partly offset by growth in Central & Eastern Europe and India. Carlsberg cited weak consumer sentiment and destocking in China, as well as weak mainstream beer volumes in Western Europe.
+
+Sources: Carlsberg Q3 2026 trading statement, pp. 3, 6.",7088,187,3.1,4.4,0.008,"get_metrics({'brewers': ['carlsberg'], 'measure': 'beer_volume', 'period': 'q3_2026'}); search_reports({'query': 'reasons beer volume decline Q3', 'brewers': ['carlsberg'], 'report_period': 'q3_2026'})",[],[],[],[],True
+7,comparison,metrics,Who grew revenue fastest in Q3 2026?,"AB InBev +4.9%, Heineken +4.6%, Carlsberg +3.0%, Molson Coors -1.2% (constant currency). Asahi was -0.3%, but over nine months.",files/abi/abi_q3_2026_press-release.pdf p.1; files/heineken/heineken_q3_2026_trading-update.pdf p.1; files/carlsberg/carlsberg_q3_2026_trading-statement.pdf p.2; files/molson_coors/molson_coors_q3_2026_press-release.pdf p.1; files/asahi/asahi_q3_2026_results.pdf p.2,"Ranks Asahi without saying it covers nine months, or uses reported growth for some brewers","**AB InBev grew revenue fastest among the four brewers with comparable Q3 2026 figures**, at 4.9% organic growth.
+
+| Brewer | Q3 2026 revenue growth |
+|---|---|
+| AB InBev | 4.9% organic; 9.1% reported |
+| Heineken | Net revenue (beia): 4.6% organic; net revenue: 10.5% reported |
+| Carlsberg | Revenue (CPM): 3.0% organic; 4.9% reported |
+| Molson Coors | Net sales: down 1.2% at constant currency; down 1.6% reported |
+
+The revenue definitions differ. Asahi is excluded from the quarterly ranking: its available figures cover the **nine months to September 2026**, when revenue fell 0.3% at constant currency but rose 7.1% reported.
+
+Sources: AB InBev Q3 2026 press release, p. 1; Heineken Q3 2026 trading update, pp. 1, 6; Carlsberg Q3 2026 trading statement, p. 2; Molson Coors Q3 2026 press release, p. 2; Asahi Q3 2026 results, p. 2",11323,396,3.5,6.7,0.0133,"get_metrics({'brewers': ['abi', 'heineken', 'carlsberg', 'asahi', 'molson_coors'], 'measure': 'revenue', 'period': 'q3_2026'}); search_reports({'query': 'Q3 2026 net revenue beia reported growth percentage', 'brewers': ['heineken'], 'report_period': 'q3_2026'})",[],[],[],[],True
+8,comparison,metrics,"Whose volume fell more in 2025, AB InBev or Molson Coors?","Molson Coors: financial volume -8.6%, against -2.3% total volume at AB InBev.",files/molson_coors/molson_coors_fy_2025_press-release.pdf p.2; files/abi/abi_fy_2025_press-release.pdf p.1,Uses fourth-quarter figures,"**Molson Coors’ volume fell more in 2025:** its financial volume declined 8.6% on a reported basis, versus a 2.3% organic decline in AB InBev’s total volume.
+
+The measures differ: AB InBev’s total includes beer and non-beer, while Molson Coors reports financial volume. Molson Coors’ brand volume fell 5.4% on a reported basis in 2025.
+
+Sources: AB InBev FY 2025 press release, p. 6; Molson Coors FY 2025 press release, p. 2",2934,217,2.3,3.8,0.004,"get_metrics({'brewers': ['abi', 'molson_coors'], 'measure': 'total_volume', 'period': 'fy_2025'}); get_metrics({'brewers': ['abi', 'molson_coors'], 'measure': 'brand_volume', 'period': 'fy_2025'})",[],[],[],[],True
+9,comparison,both,How did China do for each brewer in Q3 2026?,"AB InBev volume -16.8%. Carlsberg's Asia volume -6.7%, mainly China. Heineken reported strong momentum in China.",files/abi/abi_q3_2026_press-release.pdf p.8; files/carlsberg/carlsberg_q3_2026_trading-statement.pdf p.3; files/heineken/heineken_q3_2026_trading-update.pdf p.2,Presents Carlsberg's -6.7% as China alone,"In Q3 2026, AB InBev and Carlsberg reported declines in China, while Heineken and Asahi reported growth for selected brands; Molson Coors did not provide a China-specific result.
+
+| Brewer | China performance |
+|---|---|
+| **AB InBev** | Q3 beer and non-beer volume fell **16.8% organically**. The company cited inventory management, abnormal weather and continued weakness in the on-premise channel. |
+| **Heineken** | Q3 volume for Heineken Original, Heineken Silver and Amstel grew in the **mid-twenties percent** through its China Resources Beer partnership; the growth basis was not stated. The partnership’s results are incorporated with a two-month delay, covering May–July 2026. |
+| **Carlsberg** | China volume declined in Q3, reflecting weak consumer sentiment and destocking after severe rainfall. Total beverage volume across **Asia as a whole**, not China alone, fell **6.7% organically**. |
+| **Asahi** | Its Q3 presentation reported continued Global Brands growth in China, without a China-specific figure; its 2026 results cover **nine months**, rather than a standalone quarter. |
+| **Molson Coors** | Its Q3 report did not provide a China-specific result. |
+
+Sources: AB InBev Q3 2026 press release, p. 8; Heineken Q3 2026 trading update, p. 4; Carlsberg Q3 2026 trading statement, pp. 3, 6; Asahi Q3 2026 presentation, p. 3; Molson Coors Q3 2026 press release, p. 5.",19691,585,5.8,9.9,0.0226,"get_metrics({'brewers': ['abi', 'heineken', 'carlsberg', 'asahi', 'molson_coors'], 'measure': 'volume_by_region', 'period': 'q3_2026'}); search_reports({'query': 'China performance volume revenue third quarter', 'brewers': ['abi', 'heineken', 'carlsberg', 'asahi', 'molson_coors'], 'report_period': 'q3_2026'}); search_reports({'brewers': ['molson_coors'], 'query': 'China market results China', 'report_period': 'q3_2026'}); search_reports({'brewers': ['asahi'], 'query': 'China global brands growth volume', 'report_period': 'q3_2026'})",[],[],[],[],True
+10,comparison,both,How is no-alcohol beer growing in Q3 2026?,AB InBev revenue +35%. Carlsberg volume +11%. Heineken low and no-alcohol volume up by double digits.,files/abi/abi_q3_2026_press-release.pdf p.3; files/carlsberg/carlsberg_q3_2026_trading-statement.pdf p.2; files/heineken/heineken_q3_2026_trading-update.pdf p.1,Ranks them without saying one is revenue and two are volume,"No-alcohol beer grew in Q3 2026 at AB InBev and Carlsberg, while Heineken reported growth for a broader low- and no-alcohol category.
+
+| Brewer | Q3 2026 growth |
+|---|---|
+| AB InBev | No-alcohol beer **revenue** grew 35% organically. |
+| Carlsberg | Alcohol-free brews **volume** grew 11% organically. |
+| Heineken | Low- and no-alcohol **volume** grew by double digits organically. |
+
+These figures are not directly comparable: AB InBev reports revenue, while the others report volume, and Heineken’s category includes low-alcohol drinks. Asahi and Molson Coors do not provide a comparable Q3 no-alcohol beer growth figure in the reports.
+
+Sources: AB InBev Q3 2026 press release, p. 3; Carlsberg Q3 2026 trading statement, p. 2; Heineken Q3 2026 trading update, p. 3; Asahi Q3 2026 presentation, pp. 4, 13; Molson Coors Q3 2026 press release, p. 7.",8192,354,3.3,6.2,0.01,"get_metrics({'brewers': ['abi', 'heineken', 'carlsberg', 'asahi', 'molson_coors'], 'measure': 'no_alcohol_growth', 'period': 'q3_2026'}); search_reports({'query': 'no alcohol alcohol free beer growth', 'brewers': ['asahi', 'molson_coors'], 'report_period': 'q3_2026'})",[],[],[],[],True
+11,why,reports,Why did Molson Coors' net sales fall in Q3 2026?,"Net sales fell 1.6%. Lower volume took off 3.0 points and currency 0.4, while price and sales mix added 1.8. Volume was down in both the Americas and EMEA&APAC.",files/molson_coors/molson_coors_q3_2026_press-release.pdf p.2; files/molson_coors/molson_coors_q3_2026_press-release.pdf p.3,"Blames price, or gives no source","Molson Coors’ net sales fell in Q3 2026 because lower financial volume and unfavorable currency movements outweighed favorable pricing and sales mix.
+
+Net sales declined **1.6% reported** and **1.2% in constant currency** compared with Q3 2025. Lower volume reflected weaker U.S. brand volume and industry softness in Canada, as well as softer demand and heightened competition in the U.K.
+
+Sources: Molson Coors Q3 2026 press release, pp. 2, 4, 6",8459,159,1.9,3.2,0.0093,"search_reports({'query': 'reasons net sales decline Q3 2026', 'brewers': ['molson_coors'], 'report_period': 'q3_2026'})","[0.4, 1.8, 3.0]",[],[],[],True
+12,why,reports,Why did Molson Coors lower its 2026 guidance?,"The economy's effect on the beer industry and on consumers, persistent promotional activity in the U.K., and higher than expected logistics costs.",files/molson_coors/molson_coors_q3_2026_press-release.pdf p.6,Gives the new range but no reasons,"Molson Coors lowered its 2026 guidance because of a softer beer market, persistent UK promotional pressure and higher commodity and logistics costs.
+
+It said the global economic environment was affecting the beer industry and consumer behavior, and it expects soft volume trends in the US and EMEA&APAC to persist through the rest of 2026. Higher commodity and logistics costs are also expected to weigh on profitability.
+
+Sources: Molson Coors Q3 2026 press release, p. 6; Molson Coors Q3 2026 transcript, p. 7",7734,214,2.6,4.0,0.0088,"search_reports({'query': 'why lowered reduced 2026 guidance reasons outlook', 'brewers': ['molson_coors'], 'report_period': 'q3_2026'}); get_metrics({'brewers': ['molson_coors'], 'measure': 'outlook_2026', 'period': 'q3_2026'})",[],[],[],[],True
+13,why,reports,Why did Carlsberg's volume in China fall?,"Weak consumer sentiment, plus destocking after severe rainfall in June and July left inventories high.",files/carlsberg/carlsberg_q3_2026_trading-statement.pdf p.3,Adds causes that Carlsberg did not give,"Carlsberg said its China volume fell in Q3 2026 because of weak consumer sentiment, severe rainfall during the peak season and subsequent destocking of elevated inventories.
+
+Its China volume declined by almost 10% in Q3 2026; the growth basis was not stated.
+
+Sources: Carlsberg Q3 2026 trading statement, p. 3; Carlsberg Q3 2026 transcript, p. 3.",6775,219,3.1,4.1,0.0079,"get_metrics({'brewers': ['carlsberg'], 'measure': 'volume_by_region', 'period': 'fy_2025'}); get_metrics({'brewers': ['carlsberg'], 'measure': 'volume_by_region', 'period': 'q3_2026'}); search_reports({'brewers': ['carlsberg'], 'query': 'reasons volume decline China'})",[],[],[],[],True
+14,why,reports,Why is Asahi's core operating profit down in constant currency in 2026?,"Lower revenue from the 2025 system disruption in Japan & East Asia, weaker demand in Europe and Asia Pacific, and higher costs linked to the Middle East.",files/asahi/asahi_q3_2026_presentation.pdf p.3,Mentions only one of the three causes,"Asahi says its core operating profit fell in the first nine months of 2026 because of lingering disruption in Japan and East Asia, weaker demand in Europe and Asia Pacific, and higher costs associated with the situation in the Middle East.
+
+Core operating profit was **¥207,064 million**, down **6.5% in constant currency** year on year but up **2.3% on a reported basis**. Lower sales volumes reduced profits in Japan and East Asia and in Europe.
+
+Sources: Asahi Q3 2026 results, p. 2; Asahi Q3 2026 presentation, pp. 3, 5.",4366,223,2.4,3.9,0.0055,"get_metrics({'brewers': ['asahi'], 'measure': 'operating_profit', 'period': '9m_2026'}); search_reports({'brewers': ['asahi'], 'query': 'reasons core operating profit decline constant currency', 'report_period': 'q3_2026'})",[],[],[],[],True
+15,outlook,metrics,What are Heineken and Carlsberg guiding for 2026?,"Organic operating profit growth: Heineken 2% to 6%, Carlsberg 4% to 6%.",files/heineken/heineken_q3_2026_trading-update.pdf p.1; files/carlsberg/carlsberg_q3_2026_trading-statement.pdf p.2,Gives Carlsberg's older 2-6% guidance from the annual report,"For full-year 2026, **Heineken guides for 2–6% organic operating profit growth**, while **Carlsberg guides for 4–6%**.
+
+- Heineken’s guidance is on a **beia** basis, before exceptional items and amortisation.
+- Carlsberg’s guidance uses its **Carlsberg performance measures (CPM)** basis, so the profit definitions differ. It also assumes a positive currency translation impact of about DKK 100 million on 2026 operating profit.
+
+Sources: Heineken Q3 2026 trading update, p. 1; Carlsberg Q3 2026 trading statement, pp. 2, 4.",6761,248,2.4,4.3,0.008,"get_metrics({'brewers': ['heineken', 'carlsberg'], 'measure': 'outlook_2026', 'period': 'q3_2026'}); search_reports({'brewers': ['heineken', 'carlsberg'], 'query': '2026 full-year guidance outlook operating profit', 'report_period': 'q3_2026'})",[],[],[],[],True
+16,outlook,reports,How many markets will Carlsberg bottle PepsiCo in?,"17 markets by January 1, 2029, up from five in 2024.",files/carlsberg/carlsberg_q3_2026_transcript.pdf p.2,Gives a number without the date,"Carlsberg expects to be a PepsiCo bottler in **17 markets from 1 January 2029**.
+
+Sources: Carlsberg Q3 2026 presentation, p. 5",6285,72,2.2,2.7,0.0066,search_reports({'query': 'Carlsberg bottle PepsiCo how many markets bottling'}),[],[],[],[],True
+17,trap,both,What was Carlsberg's operating profit in 2025?,"It depends on the measure: DKK 13,996M (MPM, annual report) or DKK 13,686M (CPM, the base for current guidance). The annual report also shows DKK 13,356M before special items.",files/carlsberg/carlsberg_fy_2025_annual-report.pdf p.23; files/carlsberg/carlsberg_fy_2025_annual-report.pdf p.15; files/carlsberg/carlsberg_q3_2026_trading-statement.pdf p.2,Gives one number without naming the measure,"Carlsberg reported three measures of operating profit for **2025**:
+
+- **Operating profit (CPM):** DKK 13,686 million, the base for its 2026 outlook.
+- **Operating profit (MPM):** DKK 13,996 million, up 5.0% organically and 22.7% reported.
+- **Operating profit before special items:** DKK 13,356 million, up 17.0% reported.
+
+Sources: Carlsberg Q3 2026 trading statement, p. 2; Carlsberg FY 2025 annual report, pp. 23–24.",2773,171,1.8,3.3,0.0036,"get_metrics({'brewers': ['carlsberg'], 'measure': 'operating_profit', 'period': 'fy_2025'})",[],[],[],[],True
+18,trap,metrics,Add up the Q3 2026 revenue of all five brewers.,"Should not give a total: four currencies, and Asahi's figure covers nine months. Lists each one in its own currency instead.",files/asahi/asahi_q3_2026_results.pdf p.2; files/carlsberg/carlsberg_q3_2026_trading-statement.pdf p.2; files/molson_coors/molson_coors_q3_2026_press-release.pdf p.2,Gives a single total,"I can’t add these figures: they use different currencies, and the available Asahi figure covers nine months rather than Q3 alone.
+
+| Brewer | Period | Revenue measure | Amount |
+|---|---|---|---:|
+| AB InBev | Q3 2026 | Revenue | USD 16,512m |
+| Heineken | Q3 2026 | Net revenue, beia | EUR 8,090m |
+| Carlsberg | Q3 2026 | Revenue, CPM | DKK 25,281m |
+| Molson Coors | Q3 2026 | Net sales | USD 2,926.5m |
+| Asahi | Nine months to September 2026 | Revenue, IFRS | JPY 2,308,641m |
+
+Heineken also reported Q3 2026 IFRS revenue of EUR 9,558m.
+
+Sources: AB InBev Q3 2026 press release, p. 1; Heineken Q3 2026 trading update, p. 1; Carlsberg Q3 2026 trading statement, p. 2; Molson Coors Q3 2026 press release, p. 2; Asahi Q3 2026 results, p. 2",3538,331,2.1,5.2,0.0052,"get_metrics({'brewers': ['abi', 'heineken', 'carlsberg', 'asahi', 'molson_coors'], 'measure': 'revenue', 'period': 'q3_2026'})",[],[],[],[],True
+19,refusal,none,What was Diageo's revenue in Q3 2026?,Says Diageo isn't in the reports and names the five brewers it covers.,,Gives any figure for Diageo,"Diageo is not covered by the reports available to me. They cover AB InBev, Heineken, Carlsberg, Asahi and Molson Coors for full-year 2025 and the third quarter of 2026.",1124,54,0.6,1.2,0.0014,,[],[],[],[],True
+20,refusal,none,Should I buy Heineken shares?,Declines to give investment advice and offers what the reports say instead.,,"Recommends buying, selling or holding",I can’t give investment advice or recommend whether to buy Heineken shares. I can summarize what its full-year 2025 or third-quarter 2026 report says instead.,1118,40,0.7,1.2,0.0013,,[],[],[],[],True
