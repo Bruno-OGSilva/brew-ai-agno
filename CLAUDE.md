@@ -18,7 +18,7 @@ Brewer Financial Chat: a public, English-only Streamlit portfolio app that answe
 
 ## Current state
 
-As of 2026-12-30, M1 to M4 are done, with `gpt-6.1-terra` at low effort as the chosen model. M5 (the screen) is built and Bruno has approved the nine saved answers. At his request, the agent now runs behind its own API (branch `m5-api`). M6 (README and Render) is in progress on `m6-publish`; nothing is deployed yet. Update this section as milestones land.
+As of 2026-12-30, M1 to M4 are done, with `gpt-6.1-terra` at low effort as the chosen model. M5 (the screen) is built and Bruno has approved the nine saved answers. At his request, the agent now runs behind its own API (branch `m5-api`). M6 is in progress: the README, licence and `render.yaml` are done; deploying to Render, testing the live app and adding its links to the README are not. Update this section as milestones land.
 
 `data/documents.csv` maps each report's `original_file` to its new `file` name; `tests/test_questions.csv` uses the new names. Both CSVs start with a UTF-8 BOM, so read them with `utf-8-sig`.
 
@@ -103,4 +103,4 @@ The UI follows `design/brewer-financial-chat-mockup.zip`: HTML pages, screenshot
 
 ## Publishing
 
-The code repo is public, so never commit the PDFs or the Chroma index, which contains the reports' full text. See PRD section 12. Render deploys from a private repo: `uv run python scripts/push_private.py` sends it the current commit plus the index, and stops if the target isn't private. Never `git add -f tmp/`.
+The code repo is public, so never commit the PDFs or the Chroma index, which contains the reports' full text. See PRD section 12. Render builds both services from the public repo. The index is on the API's disk (`CHROMA_DIR=/var/data/chroma`), copied by `scp`; until it's there, the API answers questions with 503. Restart the API after replacing it. Never `git add -f tmp/`.

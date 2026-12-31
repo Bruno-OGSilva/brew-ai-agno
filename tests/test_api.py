@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import api
+from src import search
 from src.agent import build_agent
 
 KEY = "k" * 40
@@ -60,3 +61,20 @@ def test_long_requests_are_refused_and_not_counted(client):
         response = client.post(RUN, data={"message": "x" * 30_000}, headers=AUTH)
         assert response.status_code == 413
     assert client.post(RUN, data={"message": "x"}, headers=AUTH).status_code == 404
+
+
+def test_questions_wait_for_the_search_index_and_do_not_count():
+    index = {"ready": False}
+    app = api.create_app(build_agent(search=object()), KEY, 1, ready=lambda: index["ready"])
+    client = TestClient(app)
+    assert client.get("/health").status_code == 200
+    for _ in range(3):
+        assert client.post(RUN, data={"message": "x"}, headers=AUTH).status_code == 503
+    index["ready"] = True
+    assert client.post(RUN, data={"message": "x"}, headers=AUTH).status_code == 404
+
+
+def test_missing_index_is_not_created_by_looking_for_it(monkeypatch, tmp_path):
+    monkeypatch.setattr(search, "CHROMA_DIR", tmp_path / "chroma")
+    assert not search.SearchWhenReady().ready()
+    assert not (tmp_path / "chroma").exists()

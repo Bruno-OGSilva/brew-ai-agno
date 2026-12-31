@@ -1,7 +1,9 @@
 """Find the report pages that explain the numbers: reasons, outlook and commentary."""
 
+import logging
 import math
 import re
+import threading
 from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -9,8 +11,10 @@ from itertools import chain, zip_longest
 
 from openai import OpenAI
 
-from src.config import BREWERS, load_settings
+from src.config import BREWERS, CHROMA_DIR, load_settings
 from src.ingest import open_collection
+
+log = logging.getLogger("brew_ai")
 
 MAX_PASSAGES = 8
 # Add the annual reports only when fewer than this many useful pages turn up without them.
@@ -151,6 +155,34 @@ class ReportSearch:
             )
             for i in best
         ]
+
+
+class SearchWhenReady:
+    """Opens the index at the first question, so the API can start before the index is copied."""
+
+    def __init__(self):
+        self._search = None
+        self._lock = threading.Lock()
+
+    def ready(self) -> bool:
+        # Look for the file first: opening a missing index would create an empty one.
+        if self._search is None and not (CHROMA_DIR / "chroma.sqlite3").exists():
+            return False
+        try:
+            self._open()
+        except Exception as error:  # noqa: BLE001 - half copied or damaged: not ready either way
+            log.error("The search index can't be opened: %r", error)
+            return False
+        return True
+
+    def _open(self) -> ReportSearch:
+        with self._lock:
+            if self._search is None:
+                self._search = open_search()
+            return self._search
+
+    def search_reports(self, *args, **kwargs):
+        return self._open().search_reports(*args, **kwargs)
 
 
 def open_search() -> ReportSearch:

@@ -360,8 +360,8 @@ A page refresh starts a new session, and the daily counter resets if the host re
 - **Don't commit the PDFs or the search index to the public repo.** The index contains the full text of the reports. Link to the brewers' investor pages.
 - **Logos** belong to the brewers. Use them only to identify each company, and keep the "not affiliated" note.
 - **Personal project.** Use public documents only, and say in the README that this is a personal project.
-- **Deployment:** two web services on Render, one for the API and one for the screen. The API needs the search index, which can't be in the public repo, so both deploy from a private copy that also holds the index. `scripts/push_private.py` makes that copy, and `render.yaml` describes the services.
-- **Free plan:** a service sleeps after 15 minutes without visitors and takes a minute or more to wake. The screen wakes the API when someone opens the page, and says so if they have to wait.
+- **Deployment:** two paid web services on Render ($7 a month each), one for the API and one for the screen, both built from the public repo and described in `render.yaml`. The search index can't be in the public repo, so it lives on a 1 GB disk attached to the API ($0.25 a month). Copy it there once with `scp`, and again whenever the reports change.
+- **Licence:** AGPL-3.0, to match PyMuPDF.
 
 ## 13. Risks
 

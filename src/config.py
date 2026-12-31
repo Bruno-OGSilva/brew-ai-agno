@@ -13,7 +13,7 @@ TMP_DIR = ROOT / "tmp"
 DOCUMENTS_CSV = DATA_DIR / "documents.csv"
 METRICS_CSV = DATA_DIR / "metrics.csv"
 SAVED_ANSWERS_JSON = DATA_DIR / "saved_answers.json"
-CHROMA_DIR = TMP_DIR / "chroma"
+CHROMA_DIR = Path(os.getenv("CHROMA_DIR") or TMP_DIR / "chroma")  # on Render, a folder on its disk
 
 BREWERS = {
     "abi": "AB InBev",

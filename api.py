@@ -10,6 +10,7 @@ import hmac
 import json
 import os
 import re
+from collections.abc import Callable
 
 import uvicorn
 from agno.agent import Agent
@@ -21,6 +22,7 @@ from starlette.responses import JSONResponse
 from src.access import DailyLimit
 from src.agent import build_agent
 from src.config import load_settings
+from src.search import SearchWhenReady
 
 MIN_KEY_CHARS = 32
 MAX_BODY_BYTES = 20_000  # a question plus the saved answers shown before it
@@ -66,10 +68,11 @@ class Gate:
 
     # AgentOS checks the key too, but accepts it in other forms, which would slip past the limit.
 
-    def __init__(self, app, api_key: str, limit: DailyLimit):
+    def __init__(self, app, api_key: str, limit: DailyLimit, ready: Callable[[], bool]):
         self.app = app
         self.expected = f"Bearer {api_key}".encode()
         self.limit = limit
+        self.ready = ready
 
     async def __call__(self, scope, receive, send):
         if scope["type"] == "lifespan":
@@ -99,6 +102,8 @@ class Gate:
         size = headers.get(b"content-length", b"")
         if not size.isdigit() or int(size) > MAX_BODY_BYTES:
             return JSONResponse({"detail": "The question is too long"}, 413)
+        if not self.ready():
+            return JSONResponse({"detail": "The search index isn't in place yet"}, 503)
         if not self.limit.take():
             return JSONResponse({"detail": "Daily limit reached"}, 429)
         return None
@@ -138,7 +143,9 @@ def trim_docs(spec: dict) -> dict:
     return spec
 
 
-def create_app(agent: Agent, api_key: str, daily_limit: int) -> FastAPI:
+def create_app(
+    agent: Agent, api_key: str, daily_limit: int, ready: Callable[[], bool] = lambda: True
+) -> FastAPI:
     if len(api_key) < MIN_KEY_CHARS:
         # Without a key, AgentOS would let anyone spend the OpenAI credit.
         raise RuntimeError(f"Set API_KEY to a random value of at least {MIN_KEY_CHARS} characters")
@@ -153,13 +160,18 @@ def create_app(agent: Agent, api_key: str, daily_limit: int) -> FastAPI:
     app.description = DESCRIPTION
     full_docs = app.openapi
     app.openapi = lambda: trim_docs(full_docs())
-    app.add_middleware(Gate, api_key=api_key, limit=DailyLimit(daily_limit))
+    app.add_middleware(Gate, api_key=api_key, limit=DailyLimit(daily_limit), ready=ready)
     return app
 
 
 def main() -> None:
     settings = load_settings()
-    app = create_app(build_agent(), settings.api_key, settings.daily_limit)
+    search = SearchWhenReady()
+    if not search.ready():  # opened now, so the first visitor doesn't wait for it
+        print("No search index yet, so questions are refused until it is copied.", flush=True)
+    app = create_app(
+        build_agent(search=search), settings.api_key, settings.daily_limit, search.ready
+    )
     port = os.getenv("PORT")  # set by the host; without it, only this computer can connect
     uvicorn.run(app, host="0.0.0.0" if port else "127.0.0.1", port=int(port or 10000))
 

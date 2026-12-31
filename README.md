@@ -74,6 +74,10 @@ uv run streamlit run app.py       # the screen, in a second terminal
 uv run pytest                     # offline tests
 ```
 
+## Deployment
+
+The app runs on [Render](https://render.com) as two services built from this repo and described in [`render.yaml`](render.yaml): the API and the screen. The API has a small disk for the search index, which stays out of the repo because it holds the reports' full text. The index is copied to the disk once with `scp`, and until then the API refuses questions.
+
 ## The reports
 
 - [AB InBev](https://www.ab-inbev.com/investors/results-center)
@@ -85,3 +89,5 @@ uv run pytest                     # offline tests
 ## About
 
 A personal project by [Bruno Silva](https://www.linkedin.com/in/brunoogsilva/), built with Claude Code. It uses public documents only, isn't affiliated with the brewers, and isn't investment advice. Logos and trademarks belong to their owners and are used only to identify each company.
+
+The code is under the [AGPL-3.0 licence](LICENSE). The licence doesn't cover the logos or the brewers' reports.

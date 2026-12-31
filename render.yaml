@@ -1,15 +1,21 @@
-# Two services on Render. Deploy this from the private copy of the repo, which also holds the
-# search index: see scripts/push_private.py.
+# Two services on Render, both built from this repo. The search index isn't in the repo, because it
+# holds the reports' full text. It's copied once onto the API's disk: see "Deployment" in README.md.
 services:
   - type: web
     name: brewer-chat-api
     runtime: python
-    plan: free
+    plan: 0.5c-512mb
     region: frankfurt
     buildCommand: uv sync --frozen --no-dev
     startCommand: uv run --no-sync python api.py
     healthCheckPath: /health
+    disk:
+      name: search-index
+      mountPath: /var/data
+      sizeGB: 1
     envVars:
+      - key: CHROMA_DIR
+        value: /var/data/chroma
       - key: OPENAI_API_KEY
         sync: false # Render asks for it
       - key: API_KEY
@@ -20,7 +26,7 @@ services:
   - type: web
     name: brewer-chat
     runtime: python
-    plan: free
+    plan: 0.5c-512mb
     region: frankfurt
     buildCommand: uv sync --frozen --no-dev
     startCommand: uv run --no-sync streamlit run app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true
