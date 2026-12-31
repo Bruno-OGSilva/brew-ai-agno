@@ -18,7 +18,7 @@ Brewer Financial Chat: a public, English-only Streamlit portfolio app that answe
 
 ## Current state
 
-As of 2026-12-30, M1 is done and M2 (search) is built on branch `m2-search`, awaiting Bruno's go-ahead for M3. `app.py` is still the temporary hosting check that M5 replaces. Update this section as milestones land.
+As of 2026-12-30, M1 and M2 are done. M3 (metrics) is on branch `m3-metrics`: the table is drafted and `get_metrics` works, but Bruno still has to check the rows. `app.py` is still the temporary hosting check that M5 replaces. Update this section as milestones land.
 
 `data/documents.csv` maps each report's `original_file` to its new `file` name; `tests/test_questions.csv` uses the new names. Both CSVs start with a UTF-8 BOM, so read them with `utf-8-sig`.
 
@@ -37,6 +37,7 @@ uv run pytest tests/test_x.py::test_name  # a single test
 ```bash
 uv run streamlit run app.py                # the app
 uv run python -m src.ingest               # build or update the index; only pays for changed pages
+uv run streamlit run scripts/review_metrics.py  # Bruno's page for checking metrics.csv against the reports
 uv run python scripts/rename_files.py     # rename dry run; add --apply to rename
 ```
 
@@ -56,6 +57,8 @@ question → agent (Agno + OpenAIResponses)
 Decisions that span several files:
 
 - **Checked figures only.** Claude drafts `metrics.csv` rows with `checked = no`. Only Bruno changes them to `yes`, after comparing with the page. `get_metrics` returns only `yes` rows.
+- **`metrics.csv` conventions.** Everything is stored and returned as text. Growth can be a range (`4 to 6`) or words (`double-digit`). A blank `growth_basis` means the report doesn't state one. A figure with both organic and reported growth has two rows. Regions use the measure `volume_by_region`, so they never mix with group totals. AB InBev volumes are in million hl, though it prints thousands. Never fill in a growth rate the report doesn't print.
+- **Asking for `q3_2026` also returns Asahi's `9m_2026` rows**, with a note not to rank them against a quarter.
 - **Search priorities** come from `documents.csv`. Priorities 1 and 2 are searched first; 3 (the Heineken and Carlsberg annual reports, about 69% of all words) is added only if fewer than 3 useful passages come back; 0 (the Carlsberg workbook) never goes into search. Multi-brewer questions search each brewer separately.
 - **Hybrid search is our own, not Agno's.** Agno's `SearchType.hybrid` (3.3.6) only keyword-matches pages containing the query's first word, and found none of the "why" pages. `src/search.py` queries Chroma directly, merges vector and BM25 rankings, and lifts priority 1 documents.
 - **Always pass `report_period` when the question implies one.** Search strips the brewer and period words that its filters cover. Without the period filter, only 2 of the 4 "why" questions found their page in the top 6.
