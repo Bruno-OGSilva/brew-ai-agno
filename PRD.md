@@ -41,6 +41,7 @@ One wrong number fails the build, even if the total is 18 or more.
 - Chat with streaming answers, tables for comparisons, and sources
 - Five brewer buttons and four starter questions with saved answers
 - Access code for typed questions, plus usage limits
+- A separate API (AgentOS, built on FastAPI) that serves the agent, with a public docs page linked from the app
 - A test runner
 
 **Not in version 1**
@@ -48,12 +49,18 @@ One wrong number fails the build, even if the total is 18 or more.
 - User accounts, or memory between visits
 - Charts, file uploads, other brewers, other languages
 - Investment advice of any kind
-- A separate API (AgentOS) or a team of agents
+- A team of agents
 
 ## 4. How it works
 
 ```
 question
+   │
+   ▼
+ screen (app.py, Streamlit)      access code, visit limit, saved answers
+   │  HTTPS, with a private key
+   ▼
+ API (api.py, AgentOS)           private key, daily limit, docs at /docs
    │
    ▼
  agent (Agno + OpenAI)
@@ -77,7 +84,8 @@ answer + table if comparing + sources
 | Vector store | Chroma, persistent. Our own vector and keyword ranking in `search.py`, because Agno's `SearchType.hybrid` only keyword-matches the question's first word |
 | Metrics | DuckDB, loaded from a CSV |
 | PDF text | PyMuPDF, not Agno's default reader |
-| Screen | Streamlit |
+| API | AgentOS (FastAPI), in `api.py` |
+| Screen | Streamlit, in `app.py`. It calls the API and never holds the OpenAI key |
 
 ```bash
 uv init --bare --python 3.13 --name brew-ai
@@ -142,7 +150,7 @@ brew_ai/
 └── tmp/                        Chroma index and local databases, not committed
 ```
 
-`ingest.py` must never run when the app starts. Streamlit reruns `app.py` on every message, so also cache the agent and the database connections with `st.cache_resource`.
+`ingest.py` must never run when the app starts. Streamlit reruns `app.py` on every message, so the agent and the database connections live in the API, which loads them once.
 
 ### Settings
 
@@ -154,9 +162,11 @@ EMBED_MODEL=text-embedding-3-small
 ACCESS_CODE=
 SESSION_LIMIT=15
 DAILY_LIMIT=100
+API_KEY=
+API_URL=http://127.0.0.1:10000
 ```
 
-When deployed, the same names go in Streamlit's secrets. `config.py` reads secrets first, then `.env`.
+When deployed, the same names are environment variables on Render, and they win over `.env`. The API needs `OPENAI_API_KEY`, `API_KEY` and `DAILY_LIMIT`. The screen needs `ACCESS_CODE`, `API_KEY`, `API_URL` and `SESSION_LIMIT`.
 
 ## 7. Data
 
@@ -297,7 +307,8 @@ This keeps the app open to a recruiter with two minutes, while a stranger can't 
 
 1. **Saved answers.** The four starter questions and five brewer buttons read from `saved_answers.json`, so they make no API calls. Generate them with the finished agent, and Bruno approves each one. Don't copy the mockup's answers: they came from public web sources and have not all been checked against the files.
 2. **Access code.** One shared code that Bruno puts on his CV or sends by message. Compare it with `hmac.compare_digest`. Use at least 12 random characters. Allow 5 tries per session. Check it on the server only. The mockup's demo code sits in its JavaScript, so don't copy that part.
-3. **App limits.** 15 typed questions per session, 100 per day across everyone, 500 characters per question. Check the limits before calling OpenAI.
+3. **App limits.** 15 typed questions per session and 500 characters per question, checked by the screen. 100 questions per day across everyone, checked by the API before it calls OpenAI.
+   **API key.** The API refuses every call without a long random key that only the screen has. Only the docs page and the health check are open. The API won't start without a key.
 4. **OpenAI hard limit.** This is the one that really protects the money. The account holds $10 of prepaid credit with auto-recharge off, so spending stops when it runs out.
 
 A page refresh starts a new session, and the daily counter resets if the host restarts. That is acceptable, because the OpenAI limit still holds.
@@ -349,7 +360,8 @@ A page refresh starts a new session, and the daily counter resets if the host re
 - **Don't commit the PDFs or the search index to the public repo.** The index contains the full text of the reports. Link to the brewers' investor pages.
 - **Logos** belong to the brewers. Use them only to identify each company, and keep the "not affiliated" note.
 - **Personal project.** Use public documents only, and say in the README that this is a personal project.
-- **Deployment:** Community Cloud restores only files that are in the repo, so the index has to come from somewhere. Recommended: keep the public repo for code, and deploy from a private copy that also holds the index. The app itself can still be public.
+- **Deployment:** two web services on Render, one for the API and one for the screen. The screen can deploy from the public repo. The API also needs the search index, which can't be in the public repo, so it deploys from a private copy that holds the index.
+- **Free plan:** a service sleeps after 15 minutes without visitors and takes about a minute to wake. The screen wakes the API when someone opens the page, and says so if they have to wait.
 
 ## 13. Risks
 

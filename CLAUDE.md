@@ -14,11 +14,11 @@ Brewer Financial Chat: a public, English-only Streamlit portfolio app that answe
 - Ask before adding a dependency, changing the data model or going beyond the PRD's scope (section 3).
 - Check the installed version's signatures or current docs before using an Agno, Chroma or Streamlit API.
 - Never print, log or commit the contents of `.env` or `.streamlit/secrets.toml`.
-- `reference/` holds course examples to learn from. Don't edit them, and don't copy their choices where the PRD differs (they use AgentOS, `PDFReader`, semantic chunking and user memory, none of which belong here).
+- `reference/` holds course examples to learn from. Don't edit them, and don't copy their choices where the PRD differs (they use `PDFReader`, semantic chunking, user memory and an API without a key, none of which belong here).
 
 ## Current state
 
-As of 2026-12-30, M1 to M4 are done, with `gpt-6.1-terra` at low effort as the chosen model. M5 (the screen) is built on branch `m5-screen`, and Bruno has approved the nine saved answers. M6 has not started. Update this section as milestones land.
+As of 2026-12-30, M1 to M4 are done, with `gpt-6.1-terra` at low effort as the chosen model. M5 (the screen) is built and Bruno has approved the nine saved answers. At his request, the agent now runs behind its own API (branch `m5-api`), and both parts will be hosted on Render. M6 has not started. Update this section as milestones land.
 
 `data/documents.csv` maps each report's `original_file` to its new `file` name; `tests/test_questions.csv` uses the new names. Both CSVs start with a UTF-8 BOM, so read them with `utf-8-sig`.
 
@@ -35,7 +35,8 @@ uv run pytest tests/test_x.py::test_name  # a single test
 ```
 
 ```bash
-uv run streamlit run app.py                # the app
+uv run python api.py                      # the API, first; docs at http://127.0.0.1:10000/docs
+uv run streamlit run app.py               # the screen, in a second terminal; needs the API for typed questions
 uv run python -m src.ingest               # build or update the index; only pays for changed pages
 uv run streamlit run scripts/review_metrics.py  # Bruno's page for checking metrics.csv against the reports
 uv run python scripts/rename_files.py     # rename dry run; add --apply to rename
@@ -57,6 +58,8 @@ After changing the agent's instructions, tools or data, rerun both question sets
 ## Architecture
 
 ```
+screen (app.py, Streamlit) → API (api.py, AgentOS) → agent
+
 question → agent (Agno + OpenAIResponses)
              ├── get_metrics    → DuckDB → data/metrics.csv   every number and comparison
              └── search_reports → Chroma → report pages       reasons, outlook, commentary
@@ -74,12 +77,14 @@ Decisions that span several files:
 - **Hybrid search is our own, not Agno's.** Agno's `SearchType.hybrid` (3.3.6) only keyword-matches pages containing the query's first word, and found none of the "why" pages. `src/search.py` queries Chroma directly, merges vector and BM25 rankings, and lifts priority 1 documents.
 - **Always pass `report_period` when the question implies one.** Search strips the brewer and period words that its filters cover. Without the period filter, only 2 of the 4 "why" questions found their page in the top 6.
 - **One chunk per PDF page**, extracted with PyMuPDF because Agno's default pypdf reader breaks hyphenated words. `page` is the 1-based PDF page, not the printed number. Strip the browser clutter from the Molson Coors releases before applying the 25-word minimum. Ingesting twice must not create duplicates.
-- **Ingest never runs at app start.** Streamlit reruns `app.py` on every message, so cache the agent and database connections with `st.cache_resource`.
-- **Settings:** `config.py` reads Streamlit secrets first, then `.env`.
+- **Ingest never runs at app start.** The API loads the agent, index and metrics once.
+- **Settings:** environment variables win over `.env`. `src/client.py` is the only code that calls the API.
+- **The gate in `api.py` protects the money.** It hides all but four of AgentOS's roughly 100 endpoints, checks `API_KEY` itself (AgentOS accepts the key in other forms, which would skip the daily limit), then checks size and the daily limit. Add an endpoint to `ENDPOINTS` to expose it.
+- **Use `127.0.0.1`, not `localhost`,** in `API_URL`: on Windows, `localhost` adds about 2 seconds per call.
 - **Agno reports API failures as `RunError` events, not exceptions**, and their text holds the raw API error. `app.py` turns them into the PRD's plain messages.
 - **`app.py` calls `st.rerun()` after each answer.** Without it, a grey copy of the last answer shows while the next one loads. `tests/test_app.py` uses a fake agent and can't see this, so check screen changes in a real browser, at phone width too.
 - **Fonts are in `static/fonts/`** because Streamlit only serves files from `static/`.
-- **Cost control:** starter questions and brewer buttons read `data/saved_answers.json` and make no API calls. Typed questions need the access code (server-side, `hmac.compare_digest`), and limits are checked before calling OpenAI. Don't copy the mockup's answers (unverified) or its client-side code check.
+- **Cost control:** starter questions and brewer buttons read `data/saved_answers.json` and make no API calls. Typed questions need the access code (checked on the screen's server with `hmac.compare_digest`). The screen checks the visit limit and the API checks the daily one, before calling OpenAI. Don't copy the mockup's answers (unverified) or its client-side code check.
 
 ## Data traps
 

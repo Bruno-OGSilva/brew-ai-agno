@@ -2,15 +2,14 @@
 
 import json
 import logging
+import threading
 import uuid
 
 import streamlit as st
 
-from src.access import MAX_QUESTION_CHARS, MAX_TRIES, DailyLimit, code_matches
-from src.agent import build_agent
+from src.access import MAX_QUESTION_CHARS, MAX_TRIES, code_matches
+from src.client import DailyLimitReached, ask, is_awake, wait_until_awake
 from src.config import ASSETS_DIR, BREWERS, SAVED_ANSWERS_JSON, load_settings
-from src.metrics import Metrics
-from src.search import open_search
 
 log = logging.getLogger("brew_ai")
 state = st.session_state
@@ -92,14 +91,10 @@ button:focus-visible { outline: 2px solid #0E3B43; outline-offset: 2px; }
 # --- Shared by every visitor ----------------------------------------------------------------
 
 
-@st.cache_resource(show_spinner=False)
-def shared_tools():
-    return Metrics(), open_search()
-
-
-@st.cache_resource
-def daily_limit() -> DailyLimit:
-    return DailyLimit(load_settings().daily_limit)
+@st.cache_resource(ttl=600, show_spinner=False)
+def wake_api() -> None:
+    """Nudge a sleeping API as soon as someone opens the page, without making them wait."""
+    threading.Thread(target=is_awake, args=(load_settings().api_url,), daemon=True).start()
 
 
 @st.cache_data
@@ -121,7 +116,6 @@ def new_chat() -> None:
     state.messages = []
     state.view = "chat"
     state.pending = None
-    state.agent = None
     state.session_id = str(uuid.uuid4())
 
 
@@ -172,7 +166,7 @@ def submit_question() -> None:
 
 
 def accept(question: str) -> None:
-    """Check every limit before anything is sent to OpenAI."""
+    """Check the visit limit. The API checks the daily one, before anything goes to OpenAI."""
     drop_unanswered()
     add("user", question[:MAX_QUESTION_CHARS])
     limit = load_settings().session_limit
@@ -181,8 +175,6 @@ def accept(question: str) -> None:
             "assistant",
             f"That's all {limit} questions for this visit. The starter questions still work.",
         )
-    elif not daily_limit().take():
-        add("assistant", DAY_IS_OVER)
     else:
         state.used += 1  # the question stays last in the list, so the page answers it
 
@@ -219,12 +211,12 @@ def write_answer(text: str) -> None:
         st.markdown(safe(text))
 
 
-def working_line(tool) -> str:
+def working_line(tool: dict) -> str:
     """One plain line about what the agent is doing."""
-    args = tool.tool_args or {}
+    args = tool.get("tool_args") or {}
     names = [BREWERS[b] for b in args.get("brewers") or [] if b in BREWERS]
     whose = f"{names[0]}'s" if len(names) == 1 else "the brewers'"
-    if tool.tool_name == "get_metrics":
+    if tool.get("tool_name") == "get_metrics":
         return f"Looking up {whose} figures…"
     period = {"q3_2026": "Q3 ", "fy_2025": "2025 "}.get(args.get("report_period"), "")
     return f"Reading {whose} {period}{'report' if len(names) == 1 else 'reports'}…"
@@ -251,28 +243,32 @@ def answer(question: str) -> tuple[str, str]:
     status.caption("Thinking…")
     text = ""
     try:
-        if state.agent is None:
-            metrics, search = shared_tools()
-            state.agent = build_agent(metrics=metrics, search=search)
-        events = state.agent.run(
-            with_context(question), session_id=state.session_id, stream=True, stream_events=True
-        )
-        for event in events:
-            if event.event == "RunError":
-                raise RuntimeError(event.content)
-            if event.event == "ToolCallStarted":
-                status.caption(working_line(event.tool))
-            elif event.event == "RunContent" and event.content:
+        settings = load_settings()
+        if not is_awake(settings.api_url):
+            status.caption("Waking the robot up. This can take a minute…")
+            wait_until_awake(settings.api_url)
+            status.caption("Thinking…")
+        question = with_context(question)
+        for event in ask(settings.api_url, settings.api_key, question, state.session_id):
+            kind, content = event.get("event"), event.get("content")
+            if kind == "RunError":
+                raise RuntimeError(content)
+            if kind == "ToolCallStarted":
+                status.caption(working_line(event.get("tool") or {}))
+            elif kind == "RunContent" and content:
                 status.empty()
-                text += event.content
+                text += content
                 body.markdown(safe(text) + "▌")
         if not text.strip():
             raise RuntimeError("The model returned no text")
     except Exception as error:  # noqa: BLE001 - whatever failed, the visitor gets a plain message
-        log.error("Question failed: %s", error)
+        log.error("Question failed: %r", error)
         status.empty()
         body.empty()
-        out_of_credit = "quota" in str(error).lower() or "billing" in str(error).lower()
+        out_of_credit = isinstance(error, DailyLimitReached)
+        out_of_credit = (
+            out_of_credit or "quota" in str(error).lower() or "billing" in str(error).lower()
+        )
         return (DAY_IS_OVER if out_of_credit else WENT_WRONG), "note"
     status.empty()
     body.empty()
@@ -307,6 +303,9 @@ def draw_sidebar() -> None:
         st.caption(
             "Reads each brewer's FY 2025 and Q3 2026 reports. "
             "Not affiliated with the brewers shown."
+        )
+        st.caption(
+            f"Built with Agno, FastAPI and Streamlit. [API docs]({load_settings().api_url}/docs)"
         )
 
 
@@ -387,6 +386,7 @@ def main() -> None:
     st.set_page_config(page_title="Brewer Financial Chat", page_icon=icon)
     st.html(CSS)
     start_state()
+    wake_api()
     draw_sidebar()
     if state.view == "access":
         draw_access()

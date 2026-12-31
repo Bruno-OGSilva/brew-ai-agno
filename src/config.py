@@ -1,12 +1,10 @@
-"""Settings, paths and brewer names. Streamlit secrets win over .env."""
+"""Settings, paths and brewer names. Real environment variables win over .env."""
 
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import streamlit as st
 from dotenv import load_dotenv
-from streamlit.errors import StreamlitSecretNotFoundError
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -30,6 +28,8 @@ BREWERS = {
 class Settings:
     openai_api_key: str = field(repr=False)
     access_code: str = field(repr=False)
+    api_key: str = field(repr=False)
+    api_url: str
     chat_model: str
     embed_model: str
     session_limit: int
@@ -37,14 +37,8 @@ class Settings:
 
 
 def _read(name: str, default: str = "") -> str:
-    try:
-        value = st.secrets.get(name)
-    except StreamlitSecretNotFoundError:  # no secrets.toml, the usual case locally
-        value = None
-    if value is None:
-        value = os.getenv(name)
     # A blank entry, as in .env.example, counts as not set.
-    return str(value).strip() if value not in (None, "") else default
+    return os.getenv(name, "").strip() or default
 
 
 def load_settings() -> Settings:
@@ -52,6 +46,8 @@ def load_settings() -> Settings:
     return Settings(
         openai_api_key=_read("OPENAI_API_KEY"),
         access_code=_read("ACCESS_CODE"),
+        api_key=_read("API_KEY"),
+        api_url=_read("API_URL", "http://127.0.0.1:10000").rstrip("/"),
         chat_model=_read("CHAT_MODEL", "gpt-6.1-terra"),
         embed_model=_read("EMBED_MODEL", "text-embedding-3-small"),
         session_limit=int(_read("SESSION_LIMIT", "15")),
