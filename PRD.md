@@ -18,7 +18,7 @@ You are building this with Bruno. Work through the milestones in section 11 in o
 
 A chat app that answers questions about five brewers (AB InBev, Heineken, Carlsberg, Asahi, Molson Coors) using only their FY 2025 and Q3 2026 reports. Every figure comes with its period, its basis and a source page.
 
-**Who it's for:** recruiters and hiring managers who open Bruno's portfolio, and anyone curious about the beer industry. Most will spend two minutes on it.
+**Who it's for:** anyone curious about the beer industry or about building AI agents that work with financial reports. Most will spend two minutes on it.
 
 **What it should prove:** that Bruno can build an AI agent that gets financial numbers right, knows when figures can't be compared, and says when it doesn't know.
 
@@ -303,10 +303,10 @@ Never show a stack trace, a key or a raw API error.
 
 **Decision:** anyone can open the app and use the saved answers. Typing your own question needs an access code. There are no user accounts.
 
-This keeps the app open to a recruiter with two minutes, while a stranger can't spend Bruno's credits.
+This keeps the app open to a visitor with two minutes, while a stranger can't spend Bruno's credits.
 
 1. **Saved answers.** The four starter questions and five brewer buttons read from `saved_answers.json`, so they make no API calls. Generate them with the finished agent, and Bruno approves each one. Don't copy the mockup's answers: they came from public web sources and have not all been checked against the files.
-2. **Access code.** One shared code that Bruno puts on his CV or sends by message. Compare it with `hmac.compare_digest`. Use at least 12 random characters. Allow 5 tries per session. Check it on the server only. The mockup's demo code sits in its JavaScript, so don't copy that part.
+2. **Access code.** One shared code that Bruno shares by message or in a post. Compare it with `hmac.compare_digest`. Use at least 12 random characters. Allow 5 tries per session. Check it on the server only. The mockup's demo code sits in its JavaScript, so don't copy that part.
 3. **App limits.** 15 typed questions per session and 500 characters per question, checked by the screen. 100 questions per day across everyone, checked by the API before it calls OpenAI.
    **API key.** The API refuses every call without a long random key that only the screen has. Only the docs page and the health check are open. The API won't start without a key.
 4. **OpenAI hard limit.** This is the one that really protects the money. The account holds $10 of prepaid credit with auto-recharge off, so spending stops when it runs out.
