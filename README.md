@@ -53,7 +53,7 @@ A script checks that every figure in an answer came from the reports. The pass m
 
 - **A library's "hybrid search" can fail quietly.** Agno's version only keyword-matched the first word of each question and found none of the "why" pages. Ranking the results myself found all four.
 - **Some figures exist only as pictures.** Asahi's third-quarter revenue is in an image on one slide, so text search can't see it. It took looking at the page to find it.
-- **Cheaper isn't always enough.** A model costing a tenth as much kept leaving out one of Carlsberg's three operating profits.
+- **Cheaper isn't always enough.** I tested `gpt-6-luna` against `gpt-6.1-terra` on the same questions. Luna was faster and cost about a tenth as much, but in both final runs it left out one of Carlsberg's three operating profits. I chose Terra.
 - **Check who can call your API.** AgentOS adds about 100 endpoints. This app exposes four, and only `/health` and the docs work without a key.
 
 ## Run it yourself
