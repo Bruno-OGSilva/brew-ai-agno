@@ -1,0 +1,42 @@
+# Two services on Render. Deploy this from the private copy of the repo, which also holds the
+# search index: see scripts/push_private.py.
+services:
+  - type: web
+    name: brewer-chat-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: uv sync --frozen --no-dev
+    startCommand: uv run --no-sync python api.py
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false # Render asks for it
+      - key: API_KEY
+        generateValue: true
+      - key: DAILY_LIMIT
+        value: "100"
+
+  - type: web
+    name: brewer-chat
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: uv sync --frozen --no-dev
+    startCommand: uv run --no-sync streamlit run app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: ACCESS_CODE
+        sync: false # Render asks for it
+      - key: SESSION_LIMIT
+        value: "15"
+      - key: API_KEY
+        fromService:
+          type: web
+          name: brewer-chat-api
+          envVarKey: API_KEY
+      - key: API_URL
+        fromService:
+          type: web
+          name: brewer-chat-api
+          envVarKey: RENDER_EXTERNAL_URL

@@ -7,7 +7,7 @@ from collections.abc import Iterator
 import httpx
 
 AGENT_ID = "brewer-financial-chat"
-WAKE_SECONDS = 120  # a free host sleeps when idle and takes about a minute to start
+WAKE_SECONDS = 240  # a free host sleeps when idle and can take a minute or two to start
 
 
 class DailyLimitReached(Exception):
