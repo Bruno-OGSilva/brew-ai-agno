@@ -62,7 +62,7 @@ def test_annual_report_fills_the_gap(make_search):
 def test_no_brewer_is_crowded_out(make_search):
     search = make_search([("abi", 1, "q3_2026", True)] * 9 + [("asahi", 2, "q3_2026", False)])
     found = search.search_reports("volume", ["abi", "asahi"])
-    assert len(found) == 6
+    assert len(found) == 8
     assert "Asahi" in {p.brewer for p in found}
 
 
@@ -118,7 +118,7 @@ def test_why_questions_find_their_page(live_search):
 @pytest.mark.live
 def test_carlsberg_filter_returns_only_carlsberg(live_search):
     found = live_search.search_reports("How did Heineken's beer volume develop?", "carlsberg")
-    assert len(found) == 6
+    assert len(found) == 8
     assert {p.brewer for p in found} == {"Carlsberg"}
 
 

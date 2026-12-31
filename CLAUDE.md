@@ -18,7 +18,7 @@ Brewer Financial Chat: a public, English-only Streamlit portfolio app that answe
 
 ## Current state
 
-As of 2026-12-30, M1 to M3 are done. M4 (agent) is built on branch `m4-agent` and awaits Bruno's review; `gpt-6.1-terra` at low effort is the chosen model. `app.py` is still the temporary hosting check that M5 replaces. Update this section as milestones land.
+As of 2026-12-30, M1 to M4 are done, with `gpt-6.1-terra` at low effort as the chosen model. M5 (the screen) is built on branch `m5-screen` and awaits Bruno's review, including the nine saved answers. Update this section as milestones land.
 
 `data/documents.csv` maps each report's `original_file` to its new `file` name; `tests/test_questions.csv` uses the new names. Both CSVs start with a UTF-8 BOM, so read them with `utf-8-sig`.
 
@@ -47,6 +47,11 @@ uv run python -m tests.run_questions --questions extra_questions.csv  # 10 quest
 uv run python -m tests.run_questions --ids 7,9                        # only these; nothing is saved
 ```
 
+```bash
+uv run python -m scripts.save_answers              # rewrite the nine free answers, about $0.10; Bruno approves them
+uv run python -m scripts.save_answers --only asahi  # just this one
+```
+
 After changing the agent's instructions, tools or data, rerun both question sets and read the answers. The runner flags figures that no tool returned, pages that weren't looked up and unknown source titles, but it can't judge meaning. Results are saved in `tests/results/`. Luna is about 10 times cheaper but dropped one of Carlsberg's three operating profits in repeated runs.
 
 ## Architecture
@@ -71,6 +76,9 @@ Decisions that span several files:
 - **One chunk per PDF page**, extracted with PyMuPDF because Agno's default pypdf reader breaks hyphenated words. `page` is the 1-based PDF page, not the printed number. Strip the browser clutter from the Molson Coors releases before applying the 25-word minimum. Ingesting twice must not create duplicates.
 - **Ingest never runs at app start.** Streamlit reruns `app.py` on every message, so cache the agent and database connections with `st.cache_resource`.
 - **Settings:** `config.py` reads Streamlit secrets first, then `.env`.
+- **Agno reports API failures as `RunError` events, not exceptions**, and their text holds the raw API error. `app.py` turns them into the PRD's plain messages.
+- **`app.py` calls `st.rerun()` after each answer.** Without it, a grey copy of the last answer shows while the next one loads. `tests/test_app.py` uses a fake agent and can't see this, so check screen changes in a real browser, at phone width too.
+- **Fonts are in `static/fonts/`** because Streamlit only serves files from `static/`.
 - **Cost control:** starter questions and brewer buttons read `data/saved_answers.json` and make no API calls. Typed questions need the access code (server-side, `hmac.compare_digest`), and limits are checked before calling OpenAI. Don't copy the mockup's answers (unverified) or its client-side code check.
 
 ## Data traps

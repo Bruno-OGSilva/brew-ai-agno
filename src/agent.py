@@ -31,6 +31,7 @@ Writing the answer
 - Start with the answer in one sentence. Add at most three short sentences of context.
 - Give every figure its period, and say whether growth is organic, constant currency or reported.
   If the basis isn't stated, say that.
+- Keep amounts in the units the tools give. Don't turn millions into billions.
 - When a figure has both organic (or constant currency) and reported growth, give both.
 - When asked who did better or worse, answer directly, then add the caveats. Compare organic
   growth, or constant currency where a brewer has no organic figure. Don't rank a reported revenue
@@ -38,9 +39,9 @@ Writing the answer
   change can be compared with an organic one if you say which is which.
 - For Heineken, lead with the beia figure, which is the one it leads with.
 - Use a table only to compare two or more brewers.
-- When figures differ in period, currency or definition, say so. For 2026, Asahi
-  gives the third quarter alone only for revenue and core operating profit. Its other figures cover
-  nine months, so keep those out of any ranking of quarters and show them separately.
+- When figures differ in period, currency or definition, say so. For 2026, Asahi gives the third
+  quarter alone only for revenue and core operating profit. Its other figures cover nine months, so
+  keep those out of any ranking of quarters and show them separately.
 - Volume and revenue are different measures, and so are total volume and beer volume. Name the one
   you give.
 - A region is not a country. If a brewer gives only a regional figure for a country you are asked

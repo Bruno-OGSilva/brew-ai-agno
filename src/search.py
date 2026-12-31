@@ -12,7 +12,7 @@ from openai import OpenAI
 from src.config import BREWERS, load_settings
 from src.ingest import open_collection
 
-MAX_PASSAGES = 6
+MAX_PASSAGES = 8
 # Add the annual reports only when fewer than this many useful pages turn up without them.
 MIN_USEFUL = 3
 USEFUL_SIMILARITY = 0.35
@@ -95,7 +95,7 @@ class ReportSearch:
         brewer: str | list[str] | None = None,
         report_period: str | None = None,
     ) -> list[Passage]:
-        """Return up to 6 pages, best first. Several brewers take turns, so none is crowded out."""
+        """Return up to 8 pages, best first. Several brewers take turns, so none is crowded out."""
         brewer_ids = _brewer_ids(brewer)
         if report_period and report_period not in PERIODS:
             raise ValueError(f"No reports for {report_period}. Covered: {', '.join(PERIODS)}")
@@ -155,10 +155,13 @@ class ReportSearch:
 
 def open_search() -> ReportSearch:
     settings = load_settings()
+    collection = open_collection(embed_model=settings.embed_model)
+    if not collection.count():
+        raise RuntimeError("The search index is empty. Run: uv run python -m src.ingest")
     client = OpenAI(api_key=settings.openai_api_key)
 
     def embed(text: str) -> list[float]:
         response = client.embeddings.create(input=text, model=settings.embed_model)
         return response.data[0].embedding
 
-    return ReportSearch(open_collection(embed_model=settings.embed_model), embed)
+    return ReportSearch(collection, embed)

@@ -1,0 +1,48 @@
+[theme]
+primaryColor = "#F2A93B"
+backgroundColor = "#F7F4EE"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1C2B2E"
+linkColor = "#0E3B43"
+borderColor = "#E3DED4"
+baseRadius = "8px"
+baseFontSize = 15
+showSidebarBorder = true
+font = "Inter, system-ui, sans-serif"
+headingFont = "'Plus Jakarta Sans', system-ui, sans-serif"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-400.woff2"
+weight = "400"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-500.woff2"
+weight = "500"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-600.woff2"
+weight = "600"
+
+[[theme.fontFaces]]
+family = "Plus Jakarta Sans"
+url = "app/static/fonts/plus-jakarta-sans-600.woff2"
+weight = "600"
+
+[[theme.fontFaces]]
+family = "Plus Jakarta Sans"
+url = "app/static/fonts/plus-jakarta-sans-700.woff2"
+weight = "700"
+
+[server]
+enableStaticServing = true
+
+[client]
+# Visitors never see a stack trace. Errors go to the server log.
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
